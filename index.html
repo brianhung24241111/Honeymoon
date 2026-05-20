@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ef">
+<title>德奧蜜月 12 天 | 2026.06.18 - 06.29</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #2c2c2c;
+    --text-soft: #6b6b6b;
+    --accent: #8b6f47;
+    --accent-soft: #d4c4a8;
+    --border: #ece8e0;
+    --tag-bg: #f0ebe2;
+    --warn: #c46b48;
+    --warn-bg: #fbf1ec;
+    --shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:active { opacity: 0.6; }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 18px 80px;
+  }
+  header.hero {
+    text-align: center;
+    padding: 16px 0 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  header.hero .sub {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  header.hero h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
+  header.hero .range {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-top: 8px;
+    letter-spacing: 2px;
+  }
+
+  /* 行前必備折疊區 */
+  .essentials {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 0;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .essentials-toggle {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 14px 18px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .essentials-toggle .arrow {
+    transition: transform 0.25s;
+    font-size: 12px;
+  }
+  .essentials-toggle.open .arrow { transform: rotate(180deg); }
+  .essentials-body {
+    display: none;
+    padding: 4px 18px 18px;
+    border-top: 1px dashed var(--border);
+    font-size: 13px;
+    color: var(--text);
+  }
+  .essentials-body.open { display: block; }
+  .essentials-body h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+    color: var(--text);
+  }
+  .essentials-body p { margin: 0 0 6px; color: var(--text-soft); font-size: 13px; }
+  .essentials-body .warn-box {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--warn);
+    margin: 6px 0;
+  }
+  .countdown-badge {
+    display: inline-block;
+    background: var(--warn);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li .cb {
+    flex: 0 0 18px;
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--accent);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+    font-size: 12px;
+    color: #fff;
+    transition: all 0.15s;
+  }
+  .checklist li.done .cb {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .checklist li.done .cb::after { content: '✓'; }
+  .checklist li.done .item-title,
+  .checklist li.done .item-meta { text-decoration: line-through; opacity: 0.45; }
+  .checklist li .item-body { flex: 1 1 auto; }
+  .checklist li .item-title { font-weight: 600; color: var(--text); }
+  .checklist li .item-meta { font-size: 11.5px; color: var(--text-soft); margin-top: 2px; }
+  .checklist li.urgent .item-deadline { color: var(--warn); font-weight: 600; }
+  .checklist li .item-deadline {
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--tag-bg);
+    padding: 2px 8px;
+    border-radius: 99px;
+    flex: 0 0 auto;
+    margin-top: 1px;
+    align-self: flex-start;
+  }
+
+  /* 日期選擇器 */
+  .date-bar {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 4px 2px 12px;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .date-bar::-webkit-scrollbar { display: none; }
+  .date-btn {
+    flex: 0 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    min-width: 64px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    scroll-snap-align: center;
+  }
+  .date-btn .dow { font-size: 11px; color: var(--text-soft); letter-spacing: 1px; }
+  .date-btn .day { font-size: 19px; font-weight: 600; margin: 2px 0; }
+  .date-btn .mon { font-size: 11px; color: var(--text-soft); }
+  .date-btn.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+  }
+  .date-btn.active .dow, .date-btn.active .mon { color: #d8d0c2; }
+
+  /* 內容 */
+  .day-header { margin-bottom: 14px; }
+  .day-header .day-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    background: var(--tag-bg);
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .day-header h2 {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .day-header .city {
+    color: var(--text-soft);
+    font-size: 13px;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .summary {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-left: 3px solid var(--accent-soft);
+    font-size: 13.5px;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+
+  .section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .section h3 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section h3 .icon {
+    width: 18px; height: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  /* 行程時間軸 */
+  .timeline { position: relative; }
+  .tl-item {
+    position: relative;
+    padding-left: 22px;
+    padding-bottom: 16px;
+    border-left: 1.5px solid var(--border);
+  }
+  .tl-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 5px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .tl-time {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .tl-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 2px 0 4px;
+  }
+  .tl-desc { font-size: 13px; color: var(--text-soft); line-height: 1.65; }
+  .tl-meta { font-size: 12px; color: var(--text-soft); margin-top: 4px; }
+  .tl-meta span { display: inline-block; margin-right: 10px; }
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--tag-bg);
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-top: 6px;
+  }
+
+  .meal-grid { display: grid; gap: 10px; }
+  .meal {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .meal .meal-type {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  .meal .meal-name { font-size: 14.5px; font-weight: 600; margin: 2px 0; }
+  .meal .meal-feat { font-size: 12.5px; color: var(--text-soft); line-height: 1.65; }
+
+  .info-list { display: grid; gap: 10px; }
+  .info-row { display: grid; grid-template-columns: 70px 1fr; gap: 10px; font-size: 13px; }
+  .info-row .k { color: var(--accent); font-weight: 600; }
+  .info-row .v { color: var(--text); line-height: 1.6; }
+
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .bullet-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 9px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+  }
+
+  .alt-card {
+    background: var(--warn-bg);
+    border: 1px dashed var(--warn);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .culture-text {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  .top-btn {
+    position: fixed;
+    right: 18px; bottom: 18px;
+    width: 44px; height: 44px;
+    background: var(--text);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-size: 18px;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .top-btn.show { opacity: 0.9; pointer-events: auto; }
+
+  footer {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 640px) {
+    body { font-size: 15.5px; }
+    header.hero h1 { font-size: 26px; }
+    .section { padding: 20px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="sub">HONEYMOON · 12 DAYS</div>
+    <h1>德奧蜜月終極導覽<br><span style="font-size:14px;color:var(--text-soft);font-weight:400;letter-spacing:1px;">阿爾卑斯絕景 × 哈布斯堡帝國</span></h1>
+    <div class="range">2026.06.18 — 06.29</div>
+  </header>
+
+  <!-- 預約倒數 Checklist (可摺疊) -->
+  <div class="essentials">
+    <button class="essentials-toggle" id="checklistToggle">
+      <span>📋 預約倒數 Checklist <span id="countdownBadge" class="countdown-badge"></span></span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="essentials-body" id="checklistBody">
+      <p style="font-size:12px;color:var(--text-soft);margin-bottom:10px;">點擊 ☐ 可標記已完成。狀態自動保存在這支手機/瀏覽器。</p>
+      <ul class="checklist" id="checklistEl"></ul>
+    </div>
+  </div>
+
+  <!-- 行前必備 (可摺疊) -->
+  <div class="essentials">
+    <button class="essentials-toggle" id="essToggle">
+      <span>🧳 行前必備 · 通票 / 退稅 / 重要提醒</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="essentials-body" id="essBody">
+
+      <h4>1. 核心數位通票與預約管理</h4>
+      <p><strong>Flixbus 電子車票</strong>:6/21 慕尼黑 ⇄ 新天鵝堡來回。請存入 Apple Wallet,並截圖備用以防山區網路不穩。</p>
+      <p><strong>Vienna City Card</strong>:維也納 3 日大眾運輸神卡。</p>
+      <div class="warn-box">💡 實體紙本卡首次搭乘 U-Bahn / Tram 前,務必插入月台或車廂內的「藍色 Entwerter 打卡機」蓋啟用時間戳。未打卡查票面臨 €105 罰款。App 數位版則設定啟用時間即可。</div>
+      <p><strong>Sisi Ticket 西西套票</strong>:涵蓋熊布朗宮 (Grand Tour) 與霍夫堡。最大優勢是熊布朗宮免排隊快速通關,直接刷手機條碼進閘。</p>
+      <p><strong>上美景宮門票</strong>:官網獨立購買,務必指定 6/28 09:00 開館第一梯次。</p>
+
+      <h4>2. 高額購物退稅 Tax-Free 實戰心法</h4>
+      <p>奧地利單筆 €55.01 以上即可退稅(約 11-15%)。</p>
+      <p><strong>購買當下</strong>:隨身帶護照正本,結帳時主動索取 Tax-Free Form。</p>
+      <p><strong>行前整理</strong>:6/28 晚上把所有退稅單的護照號碼、英文姓名、台灣英文地址、退款信用卡號填好。購買精品集中放行李最上方或登機箱,因海關有極高機率要求查驗實物。</p>
+      <p><strong>機場實戰</strong>:抵達 VIE 後尋找 Customs (Zoll) 櫃檯 → 機票登機證 + 護照 + 退稅單 + 商品交給海關蓋章 → 至 Global Blue 或 Planet 櫃檯領退款。建議選擇「退至信用卡」避免現金手續費。</p>
+
+      <h4>3. 蜜月專屬提醒</h4>
+      <p>歐洲夏季與台灣有 6 小時時差(台灣時間減 6 小時)。德/奧皆為歐元區、申根區無邊境查驗。德國週日多數商店休息,奧地利週日全面休市,血拚請排到週六。</p>
+    </div>
+  </div>
+
+  <nav class="date-bar" id="dateBar"></nav>
+
+  <main id="dayContent"></main>
+
+  <footer>
+    Last updated 2026.05 · Tap a date to switch days
+  </footer>
+</div>
+
+<div class="top-btn" id="topBtn">↑</div>
+
+<script>
+/* =============================================================
+   ✏️ 直接編輯下方 ITINERARY 即可更新行程內容
+   ============================================================= */
+const ITINERARY = [
+  {
+    date: "2026-06-18",
+    dayLabel: "DAY 1",
+    title: "啟程 · 越洋飛行與蜜月序曲",
+    city: "桃園 TPE → 維也納 VIE",
+    summary: "踏上蜜月之旅的第一天,重點在於「時差管理與身心放鬆」。歐洲夏季與台灣有 6 小時時差,登機後請將手錶與手機調至維也納時間。",
+    schedule: [
+      { time: "21:00", title: "抵達桃園國際機場", desc: "建議提前 3 小時抵達,辦理登機與行李託運", traffic: "—", map: "桃園國際機場第一航廈" },
+      { time: "23:20", title: "中華航空 CI0063 起飛", desc: "桃園機場 TPE 直飛 維也納國際機場 VIE", traffic: "China Airlines CI0063", map: "" }
+    ],
+    transport: "中華航空 CI0063 (TPE → VIE 直飛)",
+    tickets: "電子機票、護照、歐元",
+    highlights: [
+      "登機後立刻調手錶至維也納時間(台灣 −6 小時)",
+      "用過第一頓飛機餐後盡速入睡,是隔日無縫接軌的關鍵"
+    ],
+    culture: "中華航空 TPE → VIE 為直飛航班,飛行時間約 13 小時。",
+    tips: [
+      "機上穿著:寬鬆棉質休閒服 + 一次性拖鞋減輕水腫",
+      "保濕用品:高保濕乳液、護唇膏應對乾燥機艙",
+      "備妥眼罩 + 頸枕,飯後立刻入睡",
+      "下載 ÖBB App 以利抵達後查火車班次"
+    ],
+    parking: "桃機 T1 停車場 P1-P4(可線上預約)",
+    meals: [
+      { type: "晚餐", name: "機場航廈或機上餐", feat: "建議登機前先用過晚餐" }
+    ],
+    alternative: "若班機延誤:利用機上 Wi-Fi 或抵達後第一時間查 ÖBB App,確認後續慕尼黑火車班次是否需要改簽。"
+  },
+
+  {
+    date: "2026-06-19",
+    dayLabel: "DAY 2",
+    title: "鐵道跨國旅行 · 巴伐利亞拱頂酒窖之夜",
+    city: "Wien → München (慕尼黑)",
+    summary: "跨國景觀鐵道體驗、慕尼黑老城區地標巡禮,感受正宗巴伐利亞百年啤酒花園文化。",
+    schedule: [
+      { time: "06:30", title: "抵達維也納國際機場 (VIE)", desc: "通關領行李後,跟隨「Bahn/Railway」指示牌至地下一樓機場火車站", traffic: "—", map: "Vienna International Airport Bahnhof" },
+      { time: "08:34", title: "IC546 第一段鐵道", desc: "機場車站第 2 月台 (Platform 2)。上車前可在 Ströck 或 Anker 買火腿起司可頌 + 熱拿鐵", traffic: "ÖBB IC546", map: "Flughafen Wien Bahnhof" },
+      { time: "08:48", title: "抵達 Wien Hbf 維也納中央車站", desc: "第 8A-B 月台,有 25 分鐘轉乘時間", traffic: "—", map: "Wien Hauptbahnhof" },
+      { time: "09:13", title: "EC1216 跨國景觀列車", desc: "第 7A-B 月台搭乘。穿越林茲、薩爾斯堡進入德國巴伐利亞,可至 Bordbistro 餐車點一杯奧地利小紅帽咖啡 Julius Meinl", traffic: "ÖBB EC1216", map: "" },
+      { time: "13:54", title: "抵達慕尼黑中央車站 München Hbf", desc: "走南側出口,步行 3 分鐘至 Marc München", traffic: "步行", map: "München Hauptbahnhof" },
+      { time: "14:30", title: "Marc München 飯店 Check-in", desc: "Senefelderstraße 12 · 寄放行李,稍作梳洗", traffic: "步行", map: "Marc München Hotel" },
+      { time: "15:30", title: "卡爾廣場 Karlsplatz / Stachus", desc: "老城區徒步購物街起點,穿過 14 世紀卡爾門 Karlstor 進入歷史街區", traffic: "步行", map: "Karlsplatz Stachus München" },
+      { time: "16:15", title: "聖母教堂 Frauenkirche", desc: "兩座 99m 哥德式紅磚塔 + 綠色洋蔥圓頂。入口處有黑色「魔鬼腳印 Teufelstritt」,站上去可發現兩側白柱完美遮蔽所有側窗", traffic: "步行", map: "Frauenkirche München" },
+      { time: "17:00", title: "瑪麗恩廣場 + 新市政廳", desc: "哥德復興式建築,正面雕刻歷代君主與聖徒。中央瑪麗亞圓柱為慶祝 1638 年瑞典軍撤退而建", traffic: "步行", map: "Marienplatz München" },
+      { time: "18:30", title: "晚餐 Augustiner-Keller (已訂位)", desc: "Arnulfstraße 52。1812 年創立,可容納 5000 人的栗樹露天啤酒花園 + 地下 8 公尺紅磚拱頂酒窖", traffic: "步行 10-15 分", map: "Augustiner-Keller München" }
+    ],
+    transport: "ÖBB IC546(機場 → Wien Hbf)轉 EC1216(Wien Hbf → München Hbf)",
+    tickets: "鐵道車票(預先購買)",
+    highlights: [
+      "聖母教堂魔鬼腳印 Teufelstritt 視覺把戲",
+      "瑪麗恩廣場新市政廳鐘樓人偶秀(每日 11:00 / 12:00 / 17:00)",
+      "Augustiner-Keller 的地下紅磚拱頂酒窖 Lagerkeller"
+    ],
+    culture: "慕尼黑是巴伐利亞首府、德國啤酒文化重鎮。Augustiner-Bräu 為慕尼黑最古老的酒廠,1812 年起在此營業,擁有現存最古老的啤酒花園。",
+    tips: [
+      "扒手防範:瑪麗恩廣場遊客如織,後背包改背前方、拉鍊拉緊",
+      "點啤酒說「Maß」(1L) 或「Halbe」(0.5L);酒量不佳推薦 Radler(啤酒+檸檬汽水)",
+      "啤酒桌上有「Stammtisch」牌的桌是常客專屬,勿入座",
+      "聖母教堂入內需注意衣著(勿著背心短褲)"
+    ],
+    parking: "Marc München 附近 / 飯店地下停車場",
+    meals: [
+      { type: "早餐", name: "Ströck 或 Anker (機場車站)", feat: "奧地利國民連鎖烘焙坊。剛出爐的火腿起司可頌 Schinken-Käse-Croissant + 熱拿鐵" },
+      { type: "午餐", name: "EC1216 餐車 Bordbistro", feat: "點一杯奧地利小紅帽咖啡 Julius Meinl,感受歐洲鐵道慢活" },
+      { type: "晚餐", name: "Augustiner-Keller(已訂位 18:30)", feat: "① 巴伐利亞脆皮烤豬腳 Schweinshaxe(配酸菜 + 馬鈴薯麵團 Knödel) ② 香烤半雞 Brathendl ③ 木桶生啤 Holzfass 直汲" }
+    ],
+    alternative: "若遇大雷雨:老城行程改參觀慕尼黑皇宮 Münchner Residenz(維特爾斯巴赫家族奢華珍寶館);晚餐直接進 Augustiner-Keller 地下酒窖避雨,氛圍更震撼。"
+  },
+
+  {
+    date: "2026-06-20",
+    dayLabel: "DAY 3",
+    title: "中古世紀浪漫寶石 · 羅騰堡一日遊",
+    city: "Rothenburg ob der Tauber",
+    summary: "GetYourGuide 專車奔向浪漫之路,漫步德國保存最完整的中世紀小鎮,城牆巡禮 + 雪球甜點。",
+    schedule: [
+      { time: "07:00", title: "Marc München 早餐", desc: "多攝取炒蛋、德式香腸與全麥麵包,儲備今日大量步行的體力", traffic: "—", map: "" },
+      { time: "07:45", title: "步行前往集合點", desc: "沿 Sonnenstraße 往北,平緩路程約 5-8 分鐘", traffic: "步行", map: "" },
+      { time: "08:00", title: "Karlsplatz 21 報到", desc: "GALERIA Kaufhof 考夫霍夫百貨前方、Buddy 飯店旁。現場無導遊舉牌,尋找「藍色敞篷雙層巴士」,向制服工作人員出示 GetYourGuide QR 條碼", traffic: "GetYourGuide 專車", map: "Karlsplatz 21 München" },
+      { time: "08:15", title: "啟程 · 浪漫之路 Romantische Straße", desc: "巴伐利亞綠丘陵、農莊、啤酒花田一路綿延", traffic: "專車", map: "" },
+      { time: "11:00", title: "抵達羅騰堡 · 自由活動", desc: "全日深度漫遊", traffic: "步行", map: "Rothenburg ob der Tauber" },
+      { time: "11:15", title: "普雷萊茵廣場 Plönlein(優先!)", desc: "Y 字型斜坡路口,中央一棟黃色半木造房屋,左通西伯塔 Siebersturm、右通科博爾策爾門。趁陽光好、人潮未湧入時拍下童話絕景", traffic: "步行", map: "Plönlein Rothenburg" },
+      { time: "12:30", title: "午餐 Zur Höll(走向地獄)", desc: "百年地窖餐廳,烤豬肋排 Spareribs + 法蘭克尼亞香腸 + 在地黑啤", traffic: "步行", map: "Zur Höll Rothenburg" },
+      { time: "14:00", title: "古城牆 Stadtmauer 巡禮", desc: "2.5 km 環狀城牆完整包圍老城,木造防禦廊道。牆上石磚刻滿世界各地捐款修復者姓名(含台灣!)", traffic: "步行", map: "Rothenburg Stadtmauer" },
+      { time: "15:00", title: "市集廣場 + 市議員酒館機關鐘", desc: "整點重演「勝負一飲 Meistertrunk」傳說(市長一口氣飲下 3.25 公升葡萄酒救小鎮)", traffic: "步行", map: "Marktplatz Rothenburg" },
+      { time: "15:30", title: "返程集合", desc: "依導遊指示集合點上車", traffic: "GetYourGuide 專車", map: "" },
+      { time: "18:30", title: "返抵慕尼黑卡爾廣場", desc: "—", traffic: "步行返飯店", map: "Karlsplatz München" }
+    ],
+    transport: "GetYourGuide 浪漫之路專車(來回)",
+    tickets: "GetYourGuide 電子憑證(手機條碼即可)",
+    highlights: [
+      "Plönlein 普雷萊茵廣場明信片視角",
+      "走在 2.5 km 完整中世紀城牆上",
+      "市議員酒館「勝負一飲」整點機關鐘表演",
+      "雪球 Schneeballen 300 年歷史限定甜點"
+    ],
+    culture: "羅騰堡因 17 世紀三十年戰爭後經濟衰退而停止發展,16 世紀文藝復興與中世紀風貌完美「凍結」在歷史琥珀中。雪球早期為婚禮節慶糕點,將麵團切條交織油炸成球。",
+    tips: [
+      "鞋履:全城鵝卵石路 Kopfsteinpflaster,絕對禁穿高跟鞋。請穿厚底支撐良好的運動鞋",
+      "雪球口味推薦原味糖粉 Puderzucker 或黑巧克力 Zartbitterschokolade,搭黑咖啡中和甜膩",
+      "Käthe Wohlfahrt 全年聖誕村可採購精緻胡桃鉗紀念品"
+    ],
+    parking: "—(專車一日遊)",
+    meals: [
+      { type: "早餐", name: "Marc München 飯店自助", feat: "炒蛋、香腸、全麥麵包儲備體力" },
+      { type: "午餐", name: "Zur Höll 地窖餐廳(羅騰堡)", feat: "烤豬肋排 Spareribs / 法蘭克尼亞香腸 Fränkische Bratwurst + 在地黑啤" },
+      { type: "下午茶", name: "主街 Herrngasse 雪球店", feat: "原味糖粉 Puderzucker 或黑巧克力 Zartbitterschokolade 口味" },
+      { type: "晚餐", name: "L'Osteria(慕尼黑車站附近)", feat: "平衡兩天德式重口味。直徑 45 cm 窯烤披薩,兩人分食剛好" }
+    ],
+    alternative: "若遇小雨:轉入「中世紀犯罪博物館 Kriminalmuseum」看古代刑具,或進入終年聖誕氛圍的「凱特沃爾法特聖誕村 Käthe Wohlfahrt」室內商場避雨。"
+  },
+
+  {
+    date: "2026-06-21",
+    dayLabel: "DAY 4",
+    title: "夢幻新天鵝堡與福森小鎮漫遊",
+    city: "Schwangau / Füssen",
+    summary: "Flixbus 深入阿爾卑斯山區,朝聖迪士尼城堡原型 + 高山湖泊午餐 + 福森老城漫步。",
+    schedule: [
+      { time: "07:00", title: "Marc München 早餐", desc: "—", traffic: "—", map: "" },
+      { time: "08:00", title: "S-Bahn → Hackerbrücke 站", desc: "中央車站搭任意向西 S-Bahn 一站。出站走空橋 2 分鐘至飛碟造型 ZOB 慕尼黑中央巴士站", traffic: "S-Bahn", map: "ZOB Munich Hackerbrücke" },
+      { time: "08:30", title: "Flixbus 啟程 · München → Schwangau Neuschwanstein", desc: "電子看板尋找停靠月台(通常地下樓層),上車出示 Apple Wallet QR Code", traffic: "Flixbus", map: "" },
+      { time: "10:30", title: "抵達高天鵝堡售票中心", desc: "—", traffic: "—", map: "Hohenschwangau Ticket Center" },
+      { time: "10:45", title: "轉乘接駁公車上山", desc: "在後方公車站牌現場排隊購票,山路直達瑪麗恩橋附近", traffic: "接駁公車", map: "" },
+      { time: "11:00", title: "瑪麗恩橋 Marienbrücke", desc: "懸索橋高懸於 90m 深波拉特峽谷之上,是全世界唯一能將城堡+尖塔+巴伐利亞平原湖泊完美同框的至高點。橋上會微晃,握緊相機", traffic: "步行", map: "Marienbrücke Schwangau" },
+      { time: "12:00", title: "新天鵝堡 Schloss Neuschwanstein 外圍", desc: "未購票無法入內,但可走入中庭仰望主塔與紅色磚石大門,感受路德維希二世對華格納歌劇《天鵝騎士羅恩格林》的浪漫狂熱", traffic: "步行", map: "Neuschwanstein Castle" },
+      { time: "13:00", title: "午餐 Alpenstuben(湖畔)", desc: "Alpsee 阿爾卑斯湖畔,湖水清澈漸層碧綠,常有野生天鵝", traffic: "步行下山", map: "Alpsee Hohenschwangau" },
+      { time: "14:40", title: "轉乘區域公車 73 / 78 號", desc: "走回早上下車處,向司機購票前往 Füssen 福森", traffic: "RVA 73 / 78", map: "" },
+      { time: "15:00", title: "福森老城漫步", desc: "巴伐利亞最高城鎮。萊辛街 Reichenstraße 兩側皆為色彩粉嫩、繪有濕壁畫 Lüftlmalerei 的傳統房屋", traffic: "步行", map: "Reichenstraße Füssen" },
+      { time: "16:00", title: "義式冰淇淋 Gelateria", desc: "推薦開心果口味,邊走邊吃", traffic: "步行", map: "" },
+      { time: "17:25", title: "Flixbus 歸途", desc: "Füssen Pulverturm 站牌搭車返回慕尼黑 ZOB", traffic: "Flixbus", map: "Füssen Pulverturm" },
+      { time: "19:30", title: "返抵慕尼黑 ZOB", desc: "—", traffic: "S-Bahn 返飯店", map: "" }
+    ],
+    transport: "Flixbus(München ZOB ⇄ Schwangau / Füssen Pulverturm)+ 上山接駁公車 + 區域公車 73/78",
+    tickets: "Flixbus 電子車票(Apple Wallet 已存)+ 截圖備用",
+    highlights: [
+      "瑪麗恩橋上的城堡 + 巴伐利亞平原完美同框",
+      "新天鵝堡中庭仰望主塔與紅色磚石大門",
+      "Alpsee 阿爾卑斯湖野生天鵝",
+      "福森彩色濕壁畫房屋與義式冰淇淋"
+    ],
+    culture: "新天鵝堡為「童話國王」路德維希二世為紀念其母親瑪麗 + 對華格納歌劇的狂熱崇拜所建。瑪麗恩橋以其母命名。",
+    tips: [
+      "山區網路不穩,Flixbus 車票截圖備用",
+      "瑪麗恩橋會隨步伐微晃,握緊手機與相機",
+      "城堡內部禁拍照(本次行程不入內)"
+    ],
+    parking: "—(Flixbus)",
+    meals: [
+      { type: "早餐", name: "Marc München 飯店", feat: "—" },
+      { type: "午餐", name: "Alpenstuben(Alpsee 湖畔)", feat: "巴伐利亞燉牛肉 Rindergulasch + 德式麵疙瘩 Spätzle / 香煎法蘭克福香腸 + 巴伐利亞小麥啤酒 Weissbier" },
+      { type: "下午茶", name: "福森 Gelateria 街頭", feat: "開心果義式冰淇淋,在 Reichenstraße 邊走邊吃" }
+    ],
+    alternative: "⚠️ 瑪麗恩橋封橋備案(極重要):若遇強風、大雨或冬季殘冰會立刻拉起封鎖線並停駛上山公車。改從山腳走「馬車道 Kutschenweg」徒步上山約 30-40 分(或自費搭傳統馬車),抵達正門後由下往上「仰拍」城堡正面紅色大門與白塔,視覺震撼同樣極佳。"
+  },
+
+  {
+    date: "2026-06-22",
+    dayLabel: "DAY 5",
+    title: "音樂之都與古老要塞的璀璨交響",
+    city: "München → Salzburg",
+    summary: "跨國鐵道、薩爾斯堡卡啟用、米拉貝爾花園真善美場景、纜車登要塞、歐洲最古老餐廳浪漫晚宴。",
+    schedule: [
+      { time: "08:30", title: "Marc München 早餐 + 退房", desc: "收拾行李步行至中央車站", traffic: "步行", map: "München Hauptbahnhof" },
+      { time: "10:16", title: "德鐵 EC115 跨國列車", desc: "🔥 私房選位:絕對選「車廂右側靠窗」!約一小時後右窗會湧現阿爾卑斯山北麓雪峰 + 巴伐利亞鄉村", traffic: "DB EC115", map: "" },
+      { time: "11:58", title: "抵達薩爾斯堡中央車站", desc: "—", traffic: "—", map: "Salzburg Hauptbahnhof" },
+      { time: "12:00", title: "Tourist Info 領薩爾斯堡卡", desc: "車站大廳旅客服務中心,出示憑證領取實體卡", traffic: "步行", map: "Tourist Info Salzburg Hauptbahnhof" },
+      { time: "12:30", title: "Hotel Andrä 寄放行李", desc: "Schrannengasse 12,步行 10-12 分或搭公車", traffic: "步行 / 公車", map: "Hotel Andrä Salzburg" },
+      { time: "14:00", title: "薩爾斯堡卡正式啟用!", desc: "24 小時優惠倒數開始", traffic: "—", map: "" },
+      { time: "14:30", title: "米拉貝爾宮花園 Schloss Mirabell", desc: "1606 年大主教為情婦莎樂美建造的奢華夏宮。對稱巴洛克幾何花園 + 希臘神話雕像。《真善美》瑪麗亞帶孩子們唱 Do-Re-Mi 跳階梯的真實拍攝地", traffic: "步行 5 分", map: "Schloss Mirabell Salzburg" },
+      { time: "16:00", title: "薩爾斯堡要塞 Festung Hohensalzburg", desc: "1077 年建,中歐現存最大、保存最完好的中世紀城堡,從未被攻破。持卡免費搭斜坡纜車 Festungsbahn 登頂", traffic: "Festungsbahn 纜車", map: "Festung Hohensalzburg" },
+      { time: "17:30", title: "莫札特出生地 Mozarts Geburtshaus", desc: "糧食胡同 Getreidegasse 9 號亮黃色建築。1756 年沃夫岡·阿瑪迪斯誕生地,展出童年小提琴與手稿(持卡走快速通道)", traffic: "步行", map: "Mozarts Geburtshaus" },
+      { time: "19:00", title: "晚餐 IMLAUER Sky Bar & Restaurant(已訂位)", desc: "Imlauer Hotel 頂樓景觀餐廳。360° 俯瞰薩爾斯堡老城 + 要塞夜景,蜜月浪漫首選。建議靠窗座位看夕陽落在要塞", traffic: "步行 / 1 號公車", map: "IMLAUER Sky Bar Restaurant Salzburg" }
+    ],
+    transport: "DB EC115(慕尼黑 → 薩爾斯堡)· 薩爾斯堡卡 24 小時(含 Festungsbahn 纜車、各博物館)",
+    tickets: "薩爾斯堡卡 Salzburg Card 24 小時(含纜車 + 大部分景點)",
+    highlights: [
+      "米拉貝爾花園《真善美》Do-Re-Mi 階梯拍攝地",
+      "要塞城牆 360 度俯瞰整座老城(大教堂碧綠圓頂 + 薩爾察赫河)",
+      "莫札特出生地亮黃色建築"
+    ],
+    culture: "薩爾斯堡曾是擁有龐大世俗權力的大主教領地。糧食胡同所有商店懸掛「鍛鐵招牌」是中世紀遺留規定,連麥當勞、ZARA 都得入境隨俗打造古典鐵藝招牌。",
+    tips: [
+      "EC115 上車後立刻選「右側靠窗」",
+      "糧食胡同抬頭看鍛鐵招牌,絕佳攝影題材",
+      "進入要塞建議穿好走鞋,內部石階多"
+    ],
+    parking: "—(無自駕)",
+    meals: [
+      { type: "早餐", name: "Marc München", feat: "退房前最後一頓慕尼黑早餐" },
+      { type: "午餐", name: "EC115 列車餐車", feat: "輕食、咖啡" },
+      { type: "晚餐", name: "IMLAUER Sky Bar & Restaurant(已訂位 19:00)", feat: "頂樓景觀餐廳,360° 俯瞰老城 + 要塞夜景。奧式現代料理:Wiener Schnitzel 維也納炸排、Tafelspitz 清燉牛肉、必甜點薩爾斯堡蛋霜糕 Salzburger Nockerln(三座蛋白霜山峰,20 分鐘製作,兩人共享)。蜜月浪漫首選位置" }
+    ],
+    alternative: "🍽️ <strong>晚餐備案</strong>:若 IMLAUER 訂不到位,改 St. Peter Stiftskulinarium — 803 年首次見諸文獻(查理曼大帝時期),「歐洲現存最古老的餐廳」,鑲嵌在聖彼得修道院的岩壁中,必點 Tafelspitz 清燉牛肉 + Salzburger Nockerln 蛋霜糕。<br><br>☔ <strong>雨天備案</strong>:使用薩爾斯堡卡參觀大教堂博物館 DomQuartier,欣賞大主教昔日寢宮與巴洛克藝術珍品。"
+  },
+
+  {
+    date: "2026-06-23",
+    dayLabel: "DAY 6",
+    title: "國王湖純淨仙境自駕與取車消磁實戰",
+    city: "Salzburg → Königssee → Salzburg",
+    summary: "跨國租車自駕、電動船遊德國最美阿爾卑斯冰河湖、上湖鏡面健行、停車消磁優惠攻略。",
+    schedule: [
+      { time: "07:00", title: "Hotel Andrä 早餐", desc: "提早用餐,留充裕緩衝時間。退房手續可延至 Day 7 一併辦理", traffic: "—", map: "" },
+      { time: "08:00", title: "🚗 Sixt 取車", desc: "Rainerstraße 2(Wyndham 飯店建築群內)。⚠️ 取車當下務必確認擋風玻璃有「奧地利高速公路通行證 Vignette」(往維也納會用到),並檢查車況、油量、輪胎、刮痕拍照存證", traffic: "Sixt", map: "Sixt Salzburg Centre" },
+      { time: "08:30", title: "跨國自駕 B160 → B305", desc: "申根區無邊境查驗,不知不覺進入德國貝希特斯加登國家公園", traffic: "自駕", map: "" },
+      { time: "09:30", title: "🅿️ 抵達 Parkplatz Königssee", desc: "Seestraße 3 超大型露天停車場。提早 30 分鐘抵達 = 0 壓力", traffic: "—", map: "Parkplatz Königssee" },
+      { time: "09:45", title: "步行 800m → 登船碼頭 Seelände", desc: "12-15 分鐘商店街。可邊走邊買咖啡,克制先逛商店街的衝動", traffic: "步行", map: "Königssee Seelände" },
+      { time: "10:30", title: "⛴️ 直奔終點站 Salet(蜜月策略!)", desc: "🌟 不在 St. Bartholomä 下船。先衝終點趁人潮未湧入時享受牛奶小屋鏡面湖,Bartholomä 留到回程下船。湖心峭壁船長關引擎吹小號,岩壁回音 7 次(給 €1-2 小費)", traffic: "DDSG 電動船", map: "Königssee Schifffahrt" },
+      { time: "11:15", title: "抵達 Salet · 開始健行", desc: "下船進入碎石步道,空氣中是阿爾卑斯松林與野花香", traffic: "步行", map: "Salet Königssee" },
+      { time: "11:30", title: "Obersee 上湖鏡面", desc: "走 15 分鐘 → 豁然開朗看見明鏡般小湖,三面環山,風平浪靜時完美倒映陡峭岩壁與藍天", traffic: "步行", map: "Obersee Königssee" },
+      { time: "12:00", title: "🌟 蜜月秘境 · Fischunkelalm 牛奶小屋", desc: "沿湖右側步道續深入(部分緊貼岩壁有拉繩,約 30 分鐘)。多數團客在湖口便折返,這裡才是國王湖最極致、原始的靜謐之美", traffic: "步行", map: "Fischunkelalm" },
+      { time: "12:45", title: "🥛 湖畔野餐午餐", desc: "點農場主人清晨現擠純鮮奶 Frische Buttermilch + 培根乳酪厚切麵包 Speckbrot,坐木椅面對波光湖水", traffic: "—", map: "" },
+      { time: "14:00", title: "返程 Salet 碼頭", desc: "原路折返健行 30 分,回程船班約每 30-45 分一班", traffic: "步行", map: "" },
+      { time: "14:30", title: "⛴️ 回程在 St. Bartholomä 下船", desc: "🏛️ 12 世紀狩獵行宮,紅色洋蔥圓頂在碧綠湖水 + 雪白瓦茨曼山東壁襯托下如仙境。拍完照可在湖畔小餐廳買杯熱巧克力暖身", traffic: "船", map: "St. Bartholomä Königssee" },
+      { time: "15:30", title: "搭下一班船回 Seelände", desc: "船班每 30 分鐘一班", traffic: "DDSG 電動船", map: "" },
+      { time: "16:00", title: "回到 Seelände → 取車", desc: "走回 Parkplatz Königssee 約 12-15 分", traffic: "步行 + 自駕", map: "" },
+      { time: "16:45", title: "🅿️ Mirabell-Garage 停車", desc: "Mirabellplatz 5 地下室。⚠️ 帶黃色停車票卡走回 Hotel Andrä,主動交給櫃檯過卡消磁,享 24 小時住客專屬大幅折扣", traffic: "自駕", map: "Mirabell-Garage Salzburg" },
+      { time: "19:00", title: "晚餐 · 彈性選擇(主推 St. Peter)", desc: "🌟 主推 St. Peter Stiftskulinarium — 歐洲現存最古老餐廳(803 年起),鑲嵌聖彼得修道院岩壁。當天有位再進、或當日打電話訂位皆可;若想輕鬆些,改林茨胡同 Linzer Gasse 小酒館 walk-in 換口味", traffic: "步行", map: "St. Peter Stiftskulinarium" }
+    ],
+    transport: "Sixt 租車自駕 + 國王湖電動船(已預訂)",
+    tickets: "國王湖船票(已預訂)+ 自駕油資",
+    highlights: [
+      "國王湖電動船小號回音表演(7 次回音)",
+      "聖巴多羅買教堂紅色洋蔥圓頂",
+      "Fischunkelalm 牛奶小屋鏡面上湖蜜月秘境",
+      "湖畔野餐:現擠純鮮奶 + 培根乳酪厚切麵包"
+    ],
+    culture: "為保護「阿爾卑斯綠色眼淚」純淨水質,自 1909 年起國王湖只允許電動船與手划船。國王湖是德國最深、最乾淨的湖泊。",
+    tips: [
+      "🚗 取車務必確認 Vignette 高速公路通行證(往維也納要用)",
+      "🅿️ Mirabell-Garage 停車卡務必交飯店過卡消磁享折扣",
+      "湖區紫外線強,備太陽眼鏡 + 防曬乳",
+      "山區涼意,即便夏天備防風薄外套",
+      "牛奶小屋步道後半有樹根與濕滑岩石,穿好走的運動鞋"
+    ],
+    parking: "Königssee:Parkplatz Königssee 露天停車場 / 薩爾斯堡:Mirabell-Garage(請飯店過卡消磁)",
+    meals: [
+      { type: "早餐", name: "Hotel Andrä", feat: "—" },
+      { type: "午餐", name: "Fischunkelalm 牛奶小屋(湖畔野餐)", feat: "農場主人清晨現擠純鮮奶 Frische Buttermilch + 培根乳酪厚切麵包 Speckbrot / Käsebrot,米其林無法複製的視覺味覺雙重饗宴" },
+      { type: "晚餐", name: "彈性選擇 · 主推 St. Peter Stiftskulinarium", feat: "🌟 首選 St. Peter Stiftskulinarium(歐洲最古老餐廳,803 年起,修道院岩壁中)— Tafelspitz 清燉牛肉 + Salzburger Nockerln 蛋霜糕。/ 備案 1:Linzer Gasse 小酒館 walk-in / 備案 2:亞洲麵食換口味。保留當天彈性,看牛奶小屋健行後體力決定" }
+    ],
+    alternative: "若山區天氣惡劣:可改前往薩爾斯堡近郊的 Hellbrunn 海布倫宮 + 戲水花園,室內外皆宜。"
+  },
+
+  {
+    date: "2026-06-24",
+    dayLabel: "DAY 7",
+    title: "達赫斯坦五指懸空 · 哈修塔特世界遺產之夜",
+    city: "Salzburg → Dachstein → Hallstatt",
+    summary: "搭全景纜車登頂 2,100m + 400m 懸空觀景台、無縫接駁進入哈修塔特禁區、湖畔古厝晚宴。",
+    schedule: [
+      { time: "07:30", title: "Hotel Andrä 早餐 + 退房", desc: "Mirabell-Garage 停車優惠消磁後離開", traffic: "—", map: "" },
+      { time: "09:00", title: "B158 → B166 湖區景觀自駕", desc: "進入奧地利薩爾茨卡默古特 Salzkammergut 湖區,沿途多個湛藍高山湖", traffic: "自駕", map: "" },
+      { time: "10:30", title: "🅿️ 達赫斯坦纜車站", desc: "Winkl 34, Obertraun。附設超大型免費停車場", traffic: "—", map: "Dachstein Krippenstein-Seilbahn" },
+      { time: "10:45", title: "Panorama Ticket 兩段纜車登頂", desc: "直達海拔 2,100m Krippenstein 山頂站", traffic: "Dachstein Cable Car", map: "Krippenstein" },
+      { time: "11:30", title: "五指觀景台 Five Fingers", desc: "宛如鋼鐵巨手伸向深谷,垂直落差 400m。其中一指地板全透明玻璃!另一指有巨大巴洛克金黃畫框,將哈修塔特湖完美定格", traffic: "步行", map: "Five Fingers Dachstein" },
+      { time: "13:00", title: "山頂午餐 Logenblick", desc: "玻璃景觀餐廳,熱湯或炸豬排補充健行熱量", traffic: "—", map: "Logenblick Krippenstein" },
+      { time: "14:30", title: "下山驅車前往哈修塔特", desc: "—", traffic: "自駕", map: "" },
+      { time: "15:00", title: "🅿️ Parkplatz P1(唯一停車選項)", desc: "⚠️ 哈修塔特老城全面禁外車。P1 是唯一可停且有 Shuttle 服務的停車場,務必走 P1。抽票駛入停妥即可", traffic: "—", map: "Parkplatz P1 Hallstatt" },
+      { time: "15:15", title: "🚌 Hotel Shuttle 接駁專車(免費)", desc: "停車場內 Hotel Shuttle 候車區。報上 Gasthof Simony,專車載你闖入管制區直達飯店", traffic: "Hotel Shuttle", map: "Gasthof Simony Hallstatt" },
+      { time: "16:00", title: "老城漫步", desc: "傍晚大批團客散去,獨享清靜湖畔小鎮時光", traffic: "步行", map: "Hallstatt" },
+      { time: "16:30", title: "哈修塔特人骨教堂 Beinhaus", desc: "聖馬利亞教堂旁半山腰。土地匱乏 → 12 世紀起獨特墓葬:土葬十餘年後掘出頭骨漂白,藝術家依家族特徵繪上玫瑰、橡樹葉、長春藤,是對先人最溫柔的致敬", traffic: "步行", map: "Beinhaus Hallstatt" },
+      { time: "18:30", title: "晚餐 Seehotel Grüner Baum(已訂位 · 湖景露台)", desc: "🌟 哈修塔特中央廣場旁百年湖畔飯店主餐廳,已預訂湖景露台座位。日落映在 Dachstein 山與湖面,蜜月最浪漫一晚", traffic: "步行", map: "Seehotel Grüner Baum Hallstatt" }
+    ],
+    transport: "自駕(Salzburg → Obertraun Dachstein → Hallstatt P1)+ Hotel Shuttle 免費接駁(管制區唯一通行方式)",
+    tickets: "Dachstein Panorama Ticket(兩段纜車 + 五指觀景台)",
+    highlights: [
+      "Five Fingers 透明地板踩雲端",
+      "巴洛克金黃畫框定格哈修塔特湖",
+      "人骨教堂 Beinhaus 玫瑰與橡樹葉彩繪頭骨",
+      "傍晚團客散去後的湖畔寧靜"
+    ],
+    culture: "哈修塔特因依山傍湖、土地極度匱乏,自 12 世紀起發展出獨特墓葬文化:遺骨在土葬十餘年後被掘出,頭骨在陽光下漂白後由藝術家依家族特徵畫上象徵愛、和平與榮耀的圖騰。這不是恐怖展示,而是對生命最深沉的致敬。",
+    tips: [
+      "📧 <strong>出發前一週務必 email Gasthof Simony 確認 Shuttle</strong>:寫信至 info@gasthof-simony.at,告知抵達 P1 預計時間 ~15:00、需要免費接駁、行李件數。哈修塔特只有少數飯店有禁區通行證,Shuttle 通常需提前排定時段",
+      "🅿️ <strong>P1 是哈修塔特唯一停車選擇</strong>:也是唯一附 Shuttle 服務的停車場。其他 P2/P3 距離較遠且無接駁,務必導航 P1",
+      "山頂 2,100m 氣溫低 10-15°C 且風強,務必防風機能外套",
+      "Parkplatz P1 抽票 → 過夜時跟飯店櫃檯辦理優惠"
+    ],
+    parking: "Dachstein 纜車站底部免費 / Hallstatt 唯一選項:Parkplatz P1(附 Shuttle,請飯店過卡享優惠)",
+    meals: [
+      { type: "早餐", name: "Hotel Andrä", feat: "—" },
+      { type: "午餐", name: "Logenblick(達赫斯坦山頂)", feat: "玻璃景觀餐廳,熱湯或奧地利炸豬排,在群山環繞前用餐" },
+      { type: "晚餐", name: "Seehotel Grüner Baum(已訂位 18:30 · 湖景露台)", feat: "🌟 中央廣場旁的百年湖畔飯店主餐廳,直接面對哈修塔特湖與 Dachstein 山。推薦:湖區現撈鱒魚 Saibling / Forelle、爐烤鹿肉、自製 Apfelstrudel 蘋果捲。搭奧地利白酒 Grüner Veltliner 或 Riesling 收尾。蜜月最浪漫一晚" }
+    ],
+    alternative: "若狂風暴雨第二段纜車停駛:改於第一段纜車站下車,參觀「達赫斯坦巨冰洞 Dachstein Eisriesenhöhle」,跟導覽員深入地底看冰瀑燈光秀,絕佳室內備案。"
+  },
+
+  {
+    date: "2026-06-25",
+    dayLabel: "DAY 8",
+    title: "晨霧明信片 · 旱地雪橇 · 百年齒軌火車",
+    city: "Hallstatt → St. Wolfgang",
+    summary: "捕捉哈修塔特無人晨景、1.3 km 旱地雪橇刺激、百年蒸汽火車登紅唇山頂、白馬飯店浪漫午茶。",
+    schedule: [
+      { time: "07:00", title: "晨曦攝影 · Viewpoint Hallstatt", desc: "清晨小鎮北側著名明信片拍攝點。此時沒有團客喧囂,只有湖面晨霧與天鵝", traffic: "步行", map: "Hallstatt Viewpoint" },
+      { time: "07:45", title: "Bäckerei Maislinger 早餐外帶", desc: "鎮中心圓環旁老字號烘焙坊。剛出爐牛角可頌 + 熱拿鐵,坐湖畔木椅享用蜜月寧靜早晨(Gasthof Simony 不含早餐)", traffic: "步行", map: "Bäckerei Maislinger Hallstatt" },
+      { time: "09:30", title: "Hotel Shuttle 至 P1 取車", desc: "結帳時將停車卡給飯店櫃檯過卡享優惠", traffic: "Shuttle + 自駕", map: "" },
+      { time: "10:20", title: "🛷 Sommerrodelbahn Strobl 夏日滑道", desc: "搭簡易雙人吊椅上山,坐旱地雪橇從 1.3 km 不鏽鋼滑道滑下。自行控制拉桿過彎俯衝", traffic: "自駕", map: "Sommerrodelbahn Strobl" },
+      { time: "11:45", title: "📍 St. Wolfgang Check-in", desc: "Hotel Weisser Bär。停 Parkplatz 2a 或 Center,步行 300m 至飯店。⚠️ 黃色停車票卡務必交櫃檯過卡消磁,否則隔天高昂過夜費", traffic: "自駕", map: "Hotel Weisser Bär St. Wolfgang" },
+      { time: "12:30", title: "🚂 SchafbergBahn 夏夫堡登山火車(已訂票)", desc: "碼頭旁火車站搭車。🔥 上山請務必坐「左側靠窗」!出森林線後左側湧現聖沃夫岡湖無敵高空俯瞰", traffic: "Schafbergbahn 蒸汽火車", map: "SchafbergBahn" },
+      { time: "13:30", title: "山頂 1,783m · 七湖全景", desc: "360 度俯瞰七湖,景觀餐廳簡餐", traffic: "步行", map: "Schafberg Summit" },
+      { time: "16:25", title: "下山", desc: "🔥 下山改坐「右側靠窗」!", traffic: "Schafbergbahn", map: "" },
+      { time: "17:00", title: "🍰 白馬飯店 Weißes Rössl 蜜月下午茶", desc: "1930 年代輕歌劇《聖沃夫岡湖畔的白馬飯店》紅遍歐洲,湖區最傳奇象徵。坐延伸湖面的木造露台", traffic: "步行", map: "Weißes Rössl St. Wolfgang" },
+      { time: "19:00", title: "晚餐 · St. Wolfgang 老城", desc: "—", traffic: "步行", map: "" }
+    ],
+    transport: "自駕(Hallstatt P1 → Strobl 雪橇 → St. Wolfgang)+ Schafbergbahn(已訂票)",
+    tickets: "Schafbergbahn 夏夫堡登山火車(已訂票)+ Sommerrodelbahn 現場購票",
+    highlights: [
+      "Viewpoint Hallstatt 無人晨霧明信片視角",
+      "Sommerrodelbahn 1.3 km 旱地雪橇刺激",
+      "1893 年蒸汽火車 + 山頂七湖全景",
+      "白馬飯店湖面木造露台溫熱蘋果派"
+    ],
+    culture: "Schafbergbahn 自 1893 年營運至今,是奧地利境內最陡峭的齒軌鐵路。白馬飯店因 1930 年代輕歌劇《聖沃夫岡湖畔的白馬飯店》紅遍全歐洲,成為湖區最傳奇象徵。",
+    tips: [
+      "🔥 火車選位:上山左側、下山右側,絕對機密!",
+      "🛷 旱地雪橇 100% 露天,飄雨或軌道濕即關閉",
+      "🅿️ St. Wolfgang 停車卡務必交飯店櫃檯過卡消磁"
+    ],
+    parking: "St. Wolfgang:Parkplatz 2a 或 Center(請飯店過卡消磁)",
+    meals: [
+      { type: "早餐", name: "Bäckerei Maislinger(湖畔外帶)", feat: "剛出爐牛角可頌 + 熱拿鐵,坐木椅享受蜜月晨霧" },
+      { type: "午餐", name: "夏夫堡山頂景觀餐廳", feat: "山崖邊簡餐,360 度七湖全景" },
+      { type: "下午茶", name: "白馬飯店 Weißes Rössl(湖面露台)", feat: "正統溫熱蘋果派 Apfelstrudel(薄脆酥皮裹酸甜蘋果丁、葡萄乾、肉桂)+ 香草冰淇淋或熱香草醬 + 維也納米朗琪咖啡 Melange" },
+      { type: "晚餐", name: "Im Weissen Rössl(白馬飯店主餐廳)", feat: "下午茶喝過後的晚餐版,湖景露台 + 室內傳統奧式裝潢。推薦:Wolfgangsee 鱒魚一夜干、香煎小牛肝、Tafelspitz 清燉牛肉,搭奧地利白酒 Gruner Veltliner。備案 Gasthof Zimmerbräu 平價湖景露台" }
+    ],
+    alternative: "⚠️ 雨天強制備案:Strobl 夏日滑道為 100% 露天,飄雨或軌道濕「立刻關閉」。改提早進 St. Wolfgang 老城,參觀 500 年歷史的朝聖教堂 Pfarrkirche St. Wolfgang,欣賞大師米夏埃爾·帕赫爾 Michael Pacher 耗時 10 年雕刻的木造主祭壇。"
+  },
+
+  {
+    date: "2026-06-26",
+    dayLabel: "DAY 9",
+    title: "重返帝都 · 南塔登高 · 百年炸豬排",
+    city: "St. Wolfgang → Wien",
+    summary: "高速公路自駕奔馳、順暢還車、啟用 Vienna City Card、聖史蒂芬大教堂南塔登頂、Figlmüller 比臉大炸豬排。",
+    schedule: [
+      { time: "08:00", title: "Hotel Weisser Bär 早餐", desc: "—", traffic: "—", map: "" },
+      { time: "09:00", title: "🚗 A1 高速公路自駕 → 維也納", desc: "揮別湖區直奔帝都", traffic: "自駕", map: "" },
+      { time: "12:30", title: "⛽ 加油防雷", desc: "進入維也納市區高速公路出口附近的 OMV 或 BP 加滿油!⚠️ 千萬不要在中央車站附設加油站加,油價極貴", traffic: "—", map: "" },
+      { time: "13:00", title: "🚗 Sixt 還車(維也納中央車站)", desc: "設定 Sixt Am Hauptbahnhof 1,跟隨「Car Return」指標駛入車站地下停車場,交還鑰匙", traffic: "—", map: "Sixt Wien Hauptbahnhof" },
+      { time: "13:30", title: "🎫 啟用 Vienna City Card", desc: "走到車站大廳,將卡插入地鐵閘門旁「藍色 Entwerter 打卡機」蓋啟用時間。搭 U1 紅線直達 Schwedenplatz", traffic: "U1 地鐵", map: "Wien Schwedenplatz" },
+      { time: "14:00", title: "📍 Hotel Austria - Wien Check-in", desc: "位於老城區靜巷內,地理位置極佳", traffic: "步行", map: "Hotel Austria Wien" },
+      { time: "14:30", title: "安可鐘 Ankeruhr", desc: "高市場廣場 Hoher Markt。1911 年新藝術風音樂鐘,12 位歷史人物雕像每整點伴古典樂緩緩移出", traffic: "步行", map: "Ankeruhr Hoher Markt" },
+      { time: "15:00", title: "聖史蒂芬大教堂南塔登頂", desc: "彩色琉璃瓦拼出哈布斯堡雙頭鷹 + 維也納市徽。南塔 Südturm 無電梯,343 階極狹窄幽暗螺旋石梯,登頂可零距離平視整片馬賽克屋頂", traffic: "步行", map: "Stephansdom Wien" },
+      { time: "17:00", title: "聖彼得教堂 Peterskirche", desc: "華麗巴洛克穹頂與金碧輝煌雕刻", traffic: "步行", map: "Peterskirche Wien" },
+      { time: "17:45", title: "Fenster Café(IG 爆紅)", desc: "隱身巷弄牆上小窗。Fensterccino 甜筒咖啡:濃郁拿鐵倒入塗滿比利時巧克力的威化甜筒,邊喝邊吃融化巧克力的酥脆杯子!", traffic: "步行", map: "Fenster Cafe Wien" },
+      { time: "18:30", title: "晚餐 Figlmüller Bäckerstraße(已訂位)", desc: "1905 年創立,「維也納炸豬排 Wiener Schnitzel 的發源地」", traffic: "步行", map: "Figlmüller Bäckerstraße" }
+    ],
+    transport: "🚗 A1 高速公路自駕還車 → U1 地鐵 → 步行 · Vienna City Card 啟用",
+    tickets: "Vienna City Card 3 日卡(已準備)· 南塔登頂門票現場購買",
+    highlights: [
+      "Ankeruhr 1911 新藝術音樂鐘整點人偶秀",
+      "聖史蒂芬大教堂彩色琉璃瓦哈布斯堡雙頭鷹",
+      "南塔 343 階螺旋梯零距離平視馬賽克屋頂",
+      "Fenster Café Fensterccino 甜筒咖啡"
+    ],
+    culture: "聖史蒂芬大教堂為維也納靈魂地標,彩色琉璃瓦拼出哈布斯堡王朝雙頭鷹徽章。Figlmüller 1905 年創立,被譽為維也納炸豬排的發源地。",
+    tips: [
+      "⛽ 還車前一定要在進市區的 OMV/BP 加滿,別在中央車站加油站加",
+      "🎫 Vienna City Card 第一次搭乘前 100% 要打卡!逃票罰 €105",
+      "南塔狹窄螺旋梯,上下交會需側身閃避"
+    ],
+    parking: "—(還車後無自駕)",
+    meals: [
+      { type: "早餐", name: "Hotel Weisser Bär", feat: "豐盛湖區早餐" },
+      { type: "午餐", name: "高速公路休息站", feat: "簡餐" },
+      { type: "下午茶", name: "Fenster Café", feat: "Fensterccino 甜筒咖啡(濃郁拿鐵 + 比利時巧克力 + 威化甜筒)" },
+      { type: "晚餐", name: "Figlmüller Bäckerstraße(已訂位)", feat: "招牌炸豬排(里肌拍極薄 30cm 比臉大,三種油溫酥炸金黃波浪麵衣)+ 必加冷拌馬鈴薯沙拉 Erdäpfelsalat(南瓜籽油 + 紅洋蔥 + 醋汁,化解油膩)" }
+    ],
+    alternative: "若雙腿痠痛無力上 343 階:改付費搭電梯直達「北塔 Nordturm」,有全奧地利最大的「普默林銅鐘 Pummerin」,同樣能俯瞰市景。"
+  },
+
+  {
+    date: "2026-06-27",
+    dayLabel: "DAY 10",
+    title: "皇室夏宮快速通關 · 週六跳蚤市場 · 優雅珠寶採買",
+    city: "Wien · 維也納",
+    summary: "Sisi Ticket 快速通關熊布朗宮、納旭市場挖寶、格拉本大街精品鑑賞、皇室甜點與無菜單驚喜料理。",
+    schedule: [
+      { time: "06:45", title: "早起出門 · 早餐神救援", desc: "為趕 08:00 第一批進皇宮避人潮,若飯店早餐來不及吃,直接搭 U4 綠線至 Schönbrunn 站,出站在車站麵包店買咖啡可頌邊走邊吃", traffic: "U4 地鐵", map: "Wien Schönbrunn" },
+      { time: "08:00", title: "🎫 熊布朗皇宮 Sisi Ticket 快速通關!", desc: "完全不用去售票中心排隊!直走皇宮入口閘門刷 Sisi Ticket 條碼即可優雅進入。Grand Tour 40 房間中文語音導覽", traffic: "步行", map: "Schloss Schönbrunn" },
+      { time: "10:00", title: "鏡廳 Mirror Room 與秘密書房", desc: "瑪麗亞·特蕾莎女皇秘密書房 + 6 歲莫札特為女皇演奏的鏡廳", traffic: "步行", map: "" },
+      { time: "10:30", title: "🌟 攝影絕佳機位 · Gloriette 凱旋門", desc: "皇宮後方山坡最高處。09:30-10:00 順光,能將黃色皇宮 + 維也納市區完美入鏡,且大型團客還卡在內部排隊", traffic: "步行", map: "Gloriette Schönbrunn" },
+      { time: "12:30", title: "U4 → 納旭市場 Naschmarkt", desc: "Kettenbrückengasse 站。維也納最大露天市場 + 週六大型跳蚤市場 Flohmarkt(古典銀器、舊相機、舊書挖寶聖地)", traffic: "U4 地鐵", map: "Naschmarkt Wien" },
+      { time: "14:00", title: "🛍️ 皇家購物 · 格拉本 + 科爾市場", desc: "⚠️ 因週日全面休市,血拚務必排今天!Kohlmarkt 是 Cartier、Bucherer 百年品牌聖地", traffic: "步行", map: "Kohlmarkt Wien" },
+      { time: "16:30", title: "🍰 Café Demel(皇家御用)", desc: "科爾市場盡頭。曾獲皇家御用糕點店殊榮,開放式玻璃廚房可看師傅工藝", traffic: "步行", map: "Café Demel Wien" },
+      { time: "17:15", title: "百水之家 Hundertwasserhaus", desc: "Tram 1 至 Hetzgasse。藝術家百水信仰「直線是違反自然的」,色彩斑斕、樹從窗戶長出來的公共住宅", traffic: "Tram 1", map: "Hundertwasserhaus" },
+      { time: "18:00", title: "晚餐 Loca(已訂位)", desc: "捨棄傳統厚重菜餚,主打「低負擔、極致創意」當代 Fine Dining。主廚依當日時令食材客製無菜單", traffic: "步行", map: "Loca Wien" }
+    ],
+    transport: "U4 綠線 + Tram 1 · Vienna City Card 涵蓋",
+    tickets: "Sisi Ticket(熊布朗 + 霍夫堡,免排隊快速通關)· Vienna City Card",
+    highlights: [
+      "Sisi Ticket 熊布朗宮免排隊快速通關",
+      "Gloriette 凱旋門山坡拍黃色皇宮全景(09:30-10:00 順光)",
+      "納旭市場週六跳蚤市場 Flohmarkt 古董挖寶",
+      "Café Demel 玻璃廚房看糕點工藝"
+    ],
+    culture: "熊布朗皇宮為哈布斯堡王朝夏宮,巴洛克與洛可可交織。6 歲莫札特曾在鏡廳為瑪麗亞·特蕾莎女皇演奏。百水先生堅信「直線是違反自然的」,百水之家是都市奇幻森林。",
+    tips: [
+      "🛍️ 奧地利週日全面休市,血拚務必排週六!",
+      "Gloriette 09:30-10:00 順光、團客還在皇宮內排隊,攝影黃金時段",
+      "晚上整理退稅單據(護照英文姓名、台灣英文地址、退款信用卡號)"
+    ],
+    parking: "—",
+    meals: [
+      { type: "早餐", name: "Schönbrunn 站麵包店", feat: "邊走邊吃熱咖啡 + 可頌,搶 08:00 第一梯次" },
+      { type: "午餐", name: "Neni am Naschmarkt(中東 × 維也納融合)", feat: "Stand 510, Naschmarkt。明星店,Mezze 拼盤 + 烤羊肉 + 鷹嘴豆泥,可坐戶外露台看市場人流。備案 Naschmarkt Deli(Stand 421-436)早午餐人氣店,經典三明治、酪梨蛋、Shakshuka" },
+      { type: "下午茶", name: "Café Demel(皇家御用)", feat: "經典沙河蛋糕 Sachertorte + 西西公主最愛糖漬紫羅蘭 Violen in Zucker(真實花瓣裹糖衣,皇室質感包裝)" },
+      { type: "晚餐", name: "Loca(已訂位 · 當代 Fine Dining)", feat: "無固定菜單,主廚依當日頂級時令客製驚喜餐點" }
+    ],
+    alternative: "若週六不想血拚:改參觀利奧波德博物館 Leopold Museum(席勒、克林姆早期作品),或在 MuseumsQuartier 草地野餐放鬆。"
+  },
+
+  {
+    date: "2026-06-28",
+    dayLabel: "DAY 11",
+    title: "金色巨作 · 透明電梯穹頂震撼 · 地窖肋排盛宴",
+    city: "Wien · 維也納",
+    summary: "上美景宮看《吻》、卡爾教堂登頂、Ribs of Vienna 烤肋排、世界最美圖書館、米其林晚宴。",
+    schedule: [
+      { time: "07:30", title: "Hotel Austria 從容早餐", desc: "享受悠閒維也納早晨", traffic: "—", map: "" },
+      { time: "08:45", title: "Tram D → Schloss Belvedere", desc: "—", traffic: "Tram D", map: "Schloss Belvedere" },
+      { time: "09:00", title: "🎨 上美景宮 Upper Belvedere(已購官網第一梯次)", desc: "歐根親王所建。二樓常設展是旅程藝術最高潮——克林姆 Gustav Klimt《吻 The Kiss》真跡。09:00 一開門入場,沒人群推擠,靜謐凝視金箔與油彩交織的永恆之愛", traffic: "步行", map: "Upper Belvedere" },
+      { time: "11:30", title: "🏛️ 卡爾教堂 Karlskirche 穹頂登高", desc: "維也納最傑出巴洛克代表作。內部「透明施工電梯」直達穹頂,踩鷹架以不到 1 公尺距離平視觸碰麥克·羅特梅爾手繪天頂濕壁畫(週日主日彌撒延至 11:30 後對遊客開放)", traffic: "Tram D 返", map: "Karlskirche Wien" },
+      { time: "13:30", title: "🍖 午餐 Ribs of Vienna(已訂位)", desc: "古老防空洞改建紅磚地窖。招牌「一公尺烤肋排」:豬肋排切三段放木板,秘方烤肉醬刷烤焦香,骨肉分離 + 涼拌高麗菜絲", traffic: "步行", map: "Ribs of Vienna" },
+      { time: "15:30", title: "📚 奧地利國家圖書館 Prunksaal", desc: "霍夫堡 Josefsplatz 入口。「世界最美的圖書館」:挑高兩層樓深色胡桃木書架排列 20 萬冊古籍,穹頂歌頌查理六世壁畫,空氣中瀰漫古老羊皮紙與木頭香氣", traffic: "步行", map: "Prunksaal Wien" },
+      { time: "16:30", title: "🎫 霍夫堡 Sisi Museum + 皇家公寓", desc: "Sisi Ticket 條碼直接刷入,看西西公主私人物品與皇家寢宮", traffic: "步行", map: "Hofburg Wien" },
+      { time: "18:30", title: "晚餐 Zum Weissen Rauchfangkehrer(已訂位)", desc: "「白煙囪工人」歷史悠久,高雅木質鄉村裝潢。👔 服裝建議 Smart Casual", traffic: "步行", map: "Zum Weissen Rauchfangkehrer" },
+      { time: "20:30", title: "城市公園 Stadtpark 夜詠", desc: "與金色的小約翰·史特勞斯像合影", traffic: "步行", map: "Stadtpark Wien Johann Strauss" },
+      { time: "21:30", title: "退稅單據總整理", desc: "回飯店把所有退稅單填妥,將精品打包於行李箱頂層方便明早海關查驗", traffic: "—", map: "" }
+    ],
+    transport: "Tram D + 步行 · Vienna City Card 涵蓋",
+    tickets: "上美景宮 09:00 第一梯次(官網獨立購買)· Sisi Ticket(霍夫堡)· 卡爾教堂 / Prunksaal 現場購票",
+    highlights: [
+      "克林姆《吻 The Kiss》真跡(09:00 開門靜謐獨享)",
+      "卡爾教堂透明電梯穹頂 1m 距離看濕壁畫",
+      "Prunksaal 世界最美圖書館 20 萬冊古籍",
+      "Ribs of Vienna 古防空洞紅磚地窖一公尺烤肋排"
+    ],
+    culture: "上美景宮為擊敗鄂圖曼土耳其的歐根親王所建。Prunksaal 收藏 20 萬冊古籍,穹頂壁畫歌頌查理六世。Zum Weissen Rauchfangkehrer 為歷史悠久奧式傳統高雅餐廳,服裝 Smart Casual。",
+    tips: [
+      "上美景宮 09:00 第一梯次需提前購票(官網獨立)",
+      "卡爾教堂週日上午有彌撒,登頂電梯延至 11:30 後開放",
+      "👔 晚餐 Smart Casual:換上正裝以優雅姿態融入告別晚宴",
+      "📋 退稅單晚上填妥:護照英文姓名 + 台灣英文地址 + 退款信用卡號"
+    ],
+    parking: "—",
+    meals: [
+      { type: "早餐", name: "Hotel Austria - Wien", feat: "悠閒早餐" },
+      { type: "午餐", name: "Ribs of Vienna(已訂位 · 古防空洞紅磚地窖)", feat: "招牌一公尺烤肋排(豬肋排切三段放大木板,秘方烤肉醬烤至焦香骨肉分離)+ 涼拌高麗菜絲" },
+      { type: "晚餐", name: "Zum Weissen Rauchfangkehrer(白煙囪工人 · 已訂位)", feat: "① 最高水準小牛肉版炸牛排 Wiener Schnitzel vom Kalb(比豬肉細嫩) ② 皇帝煎餅 Kaiserschmarrn(撕裂厚煎餅撒糖粉 + 李子醬) ③ 旅程最後一夜,點頂級 Riesling 麗絲玲或冰酒 Eiswein 為蜜月乾杯" }
+    ],
+    alternative: "若上美景宮人潮過多:同時段可改先去下美景宮 Lower Belvedere(常有特展,克林姆《茱蒂絲》也常在此展出)。"
+  },
+
+  {
+    date: "2026-06-29",
+    dayLabel: "DAY 12",
+    title: "甜蜜歸途 · 滿載阿爾卑斯與帝國回憶",
+    city: "Wien VIE → 桃園 TPE",
+    summary: "機場高額退稅實戰、CI0064 返台。當飛機升空望多瑙河,帶著鑽石光芒、阿爾卑斯空氣與炸豬排香氣平安飛回家。",
+    schedule: [
+      { time: "07:30", title: "Hotel Austria 最後早餐", desc: "確認退稅單、護照、登機箱皆備妥", traffic: "—", map: "" },
+      { time: "08:34", title: "前往機場", desc: "U4 轉乘機場快線 CAT 或 ÖBB,或請飯店代叫排班計程車(約 25 分鐘)", traffic: "U4 + CAT / 計程車", map: "Vienna International Airport" },
+      { time: "08:50", title: "🎫 抵達 VIE 退稅實戰(週一人潮極多!)", desc: "嚴守 08:50 節奏,週一機場退稅人潮通常極度誇張", traffic: "—", map: "" },
+      { time: "09:00", title: "Step 1 · 印登機證 + 不託運", desc: "航空公司櫃檯印登機證(或電子)。若退稅商品在託運行李,告知地勤辦理退稅,貼行李條後先不送輸送帶", traffic: "—", map: "" },
+      { time: "09:15", title: "Step 2 · Customs 海關蓋章", desc: "拉行李至 Customs / Zoll 櫃檯,海關檢查商品 + 退稅單蓋章。蓋完章旁邊有專屬轉盤送走行李", traffic: "—", map: "" },
+      { time: "09:45", title: "Step 3 · 領退款", desc: "蓋章單據前往 Global Blue 或 Planet 櫃檯。建議「退至信用卡」省手續費", traffic: "—", map: "" },
+      { time: "11:00", title: "✈️ 中華航空 CI0064 起飛", desc: "VIE → TPE。望多瑙河平安飛回家", traffic: "China Airlines CI0064", map: "" },
+      { time: "翌日", title: "抵達桃園機場", desc: "歡迎回家 ❤️", traffic: "—", map: "桃園國際機場" }
+    ],
+    transport: "U4 + CAT 機場快線 / 計程車(約 25 分鐘)+ 中華航空 CI0064",
+    tickets: "電子機票 CI0064 + 退稅單據總包",
+    highlights: [
+      "退稅單據總整理(海關蓋章 → Global Blue / Planet 領退款)",
+      "機場最後伴手禮採買"
+    ],
+    culture: "Auf Wiedersehen(德語再見)/ Pfiat di(奧地利方言再見)。歐元為 €",
+    tips: [
+      "⚠️ 週一機場退稅人潮極度誇張,務必嚴守 08:50 抵達節奏",
+      "🛂 退稅商品在託運行李:先告知地勤、貼條後暫不送輸送帶",
+      "💳 退至信用卡(免現金手續費),約 1-3 個月入帳",
+      "免稅店只能在離境登機門後購買才算"
+    ],
+    parking: "—",
+    meals: [
+      { type: "早餐", name: "Hotel Austria - Wien", feat: "最後一頓帝都早餐" },
+      { type: "午餐", name: "機上餐", feat: "中華航空商務 / 經濟艙餐點" },
+      { type: "晚餐", name: "機上餐", feat: "—" }
+    ],
+    alternative: "若 CI0064 班機延誤過夜:NH Vienna Airport Hotel 與航廈相連,最方便。"
+  }
+];
+
+/* =============================================================
+   渲染邏輯
+   ============================================================= */
+const DAY_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
+const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function fmtDate(iso) {
+  const d = new Date(iso + 'T00:00:00');
+  return {
+    dow: DAY_NAMES[d.getDay()],
+    day: d.getDate(),
+    mon: MONTH_NAMES[d.getMonth()],
+    full: `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`,
+    weekday: ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()]
+  };
+}
+
+function mapsUrl(place) {
+  if (!place) return null;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+}
+
+function renderDateBar(activeIndex) {
+  const bar = document.getElementById('dateBar');
+  bar.innerHTML = '';
+  ITINERARY.forEach((d, i) => {
+    const f = fmtDate(d.date);
+    const btn = document.createElement('button');
+    btn.className = 'date-btn' + (i === activeIndex ? ' active' : '');
+    btn.innerHTML = `
+      <div class="dow">${f.dow}</div>
+      <div class="day">${f.day}</div>
+      <div class="mon">${f.mon}</div>
+    `;
+    btn.onclick = () => showDay(i);
+    bar.appendChild(btn);
+  });
+  const active = bar.querySelector('.active');
+  if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function renderSchedule(items) {
+  if (!items || !items.length) return '';
+  return `<div class="timeline">${items.map(it => `
+    <div class="tl-item">
+      <div class="tl-time">${it.time || ''}</div>
+      <div class="tl-title">${it.title || ''}</div>
+      ${it.desc ? `<div class="tl-desc">${it.desc}</div>` : ''}
+      ${it.traffic && it.traffic !== '—' ? `<div class="tl-meta"><span>🚆 ${it.traffic}</span></div>` : ''}
+      ${it.map ? `<a class="map-link" href="${mapsUrl(it.map)}" target="_blank" rel="noopener">📍 Google Maps 導航</a>` : ''}
+    </div>
+  `).join('')}</div>`;
+}
+
+function renderMeals(meals) {
+  if (!meals || !meals.length) return '';
+  return `<div class="meal-grid">${meals.map(m => `
+    <div class="meal">
+      <div class="meal-type">${m.type || ''}</div>
+      <div class="meal-name">${m.name || ''}</div>
+      ${m.feat ? `<div class="meal-feat">${m.feat}</div>` : ''}
+    </div>
+  `).join('')}</div>`;
+}
+
+function renderList(arr) {
+  if (!arr || !arr.length) return '';
+  return `<ul class="bullet-list">${arr.map(t => `<li>${t}</li>`).join('')}</ul>`;
+}
+
+function showDay(idx) {
+  const d = ITINERARY[idx];
+  if (!d) return;
+  const f = fmtDate(d.date);
+  const c = document.getElementById('dayContent');
+
+  c.innerHTML = `
+    <div class="day-header">
+      <span class="day-tag">${d.dayLabel} · ${f.full} ${f.weekday}</span>
+      <h2>${d.title}</h2>
+      <div class="city">${d.city || ''}</div>
+    </div>
+
+    ${d.summary ? `<div class="summary">${d.summary}</div>` : ''}
+
+    ${d.schedule && d.schedule.length ? `
+    <div class="section">
+      <h3><span class="icon">🗺️</span>當日行程</h3>
+      ${renderSchedule(d.schedule)}
+    </div>` : ''}
+
+    ${d.meals && d.meals.length ? `
+    <div class="section">
+      <h3><span class="icon">🍽️</span>美食</h3>
+      ${renderMeals(d.meals)}
+    </div>` : ''}
+
+    <div class="section">
+      <h3><span class="icon">ℹ️</span>實用資訊</h3>
+      <div class="info-list">
+        ${d.transport ? `<div class="info-row"><div class="k">交通</div><div class="v">${d.transport}</div></div>` : ''}
+        ${d.tickets ? `<div class="info-row"><div class="k">票券</div><div class="v">${d.tickets}</div></div>` : ''}
+        ${d.parking && d.parking !== '—' ? `<div class="info-row"><div class="k">停車</div><div class="v">${d.parking}</div></div>` : ''}
+      </div>
+    </div>
+
+    ${d.highlights && d.highlights.length ? `
+    <div class="section">
+      <h3><span class="icon">⭐</span>旅遊重點</h3>
+      ${renderList(d.highlights)}
+    </div>` : ''}
+
+    ${d.culture ? `
+    <div class="section">
+      <h3><span class="icon">🏛️</span>當地文化</h3>
+      <div class="culture-text">${d.culture}</div>
+    </div>` : ''}
+
+    ${d.tips && d.tips.length ? `
+    <div class="section">
+      <h3><span class="icon">💡</span>注意事項 & 攻略</h3>
+      ${renderList(d.tips)}
+    </div>` : ''}
+
+    ${d.alternative ? `
+    <div class="section">
+      <h3><span class="icon">🔄</span>備案行程</h3>
+      <div class="alt-card">${d.alternative}</div>
+    </div>` : ''}
+  `;
+
+  renderDateBar(idx);
+  try { localStorage.setItem('lastDayIdx', String(idx)); } catch(e){}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ========================================
+// 預約倒數 Checklist
+// ========================================
+const DEPARTURE = new Date('2026-06-18T00:00:00');
+const CHECKLIST = [
+  { id: 'flight',     title: '中華航空 CI63 / CI64 機票',         deadline: 90, where: '官網 / 旅行社' },
+  { id: 'ci-rental',  title: 'Sixt 租車(Salzburg 取 → Wien 還)', deadline: 30, where: 'sixt.com,旺季提前更便宜' },
+  { id: 'hotels',     title: '12 晚住宿 × 5 城市', deadline: 90, where: 'Marc München / Hotel Andrä / Gasthof Simony / Hotel Weisser Bär / Hotel Austria-Wien' },
+  { id: 'flixbus',    title: 'Flixbus 6/21 慕尼黑 ⇄ 新天鵝堡', deadline: 14, where: 'flixbus.com 存入 Apple Wallet' },
+  { id: 'rothenburg', title: '6/20 GetYourGuide 羅騰堡浪漫之路', deadline: 30, where: 'getyourguide.com' },
+  { id: 'koenig',     title: '國王湖 6/23 遊船票(10:30 班次)', deadline: 14, where: 'seenschifffahrt.de 旺季必訂' },
+  { id: 'dachstein',  title: '達赫斯坦 Panorama Ticket 6/24', deadline: 7, where: '現場購買亦可,線上省排隊' },
+  { id: 'schafberg',  title: 'Schafbergbahn 夏夫堡火車 6/25 12:50', deadline: 14, where: 'schafbergbahn.at,旺季 1-2 個月前更穩' },
+  { id: 'sisi',       title: 'Sisi Ticket(熊布朗 + 霍夫堡)', deadline: 30, where: 'imperial-austria.at 官網,印出條碼' },
+  { id: 'belvedere',  title: '上美景宮 6/28 09:00 第一梯次', deadline: 7, where: 'belvedere.at 指定時段' },
+  { id: 'viennacard', title: 'Vienna City Card 3 日卡', deadline: 14, where: 'wienerlinien.at 或機場 / 飯店現場' },
+  { id: 'r-augustin', title: '訂位 · 慕尼黑 Augustiner-Keller 6/19 18:30', deadline: 30, where: 'augustinerkeller.de' },
+  { id: 'r-imlauer',  title: '訂位 · Salzburg IMLAUER Sky Bar 6/22 19:00', deadline: 30, where: 'imlauer.com 指定靠窗夕陽位' },
+  { id: 'r-stpeter',  title: '(選擇性)St. Peter Stiftskulinarium — 6/22 IMLAUER 備案 or 6/23 主推', deadline: 7, where: 'stpeter.at · 當日電話訂位通常也有位,保留彈性' },
+  { id: 'r-gruner',   title: '訂位 · Hallstatt Seehotel Grüner Baum 6/24 18:30(湖景露台)✅', deadline: 30, where: 'gruenerbaum.cc · 已預訂' },
+  { id: 'r-figl',     title: '訂位 · Wien Figlmüller Bäckerstraße 6/26 18:30', deadline: 30, where: 'figlmueller.at' },
+  { id: 'r-loca',     title: '訂位 · Wien Loca 6/27 18:00', deadline: 30, where: 'locarestaurant.at' },
+  { id: 'r-ribs',     title: '訂位 · Wien Ribs of Vienna 6/28 13:30', deadline: 30, where: 'ribsofvienna.at' },
+  { id: 'r-rauch',    title: '訂位 · Zum Weissen Rauchfangkehrer 6/28 18:30', deadline: 30, where: 'weisser-rauchfangkehrer.at' },
+  { id: 'shuttle',    title: '📧 Email Gasthof Simony 確認 Shuttle', deadline: 7, where: 'info@gasthof-simony.at 告知 P1 抵達 ~15:00 + 行李件數' },
+  { id: 'passport',   title: '護照效期 6 個月以上 + 海外信用卡',  deadline: 30, where: '至少出發前 30 天確認' },
+  { id: 'insurance',  title: '海外旅平險 + 不便險',                deadline: 14, where: '富邦 / 國泰 / 安達等' },
+  { id: 'euros',      title: '兌換歐元現金 €300-500 備用',        deadline: 7, where: '台銀 / 兆豐線上預約' },
+  { id: 'apps',       title: '下載 App:ÖBB / DB Navigator / Flixbus / Google Maps 離線地圖', deadline: 7, where: '出發前下載完成' },
+  { id: 'taxfree',    title: '退稅單範本準備:護照英文姓名 + 台灣英文地址', deadline: 7, where: '事先印出小卡,結帳時填寫加速' }
+];
+
+function daysUntilDeparture() {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  return Math.ceil((DEPARTURE - today) / (1000*60*60*24));
+}
+
+function renderChecklist() {
+  const el = document.getElementById('checklistEl');
+  const daysLeft = daysUntilDeparture();
+  const done = JSON.parse(localStorage.getItem('checklistDone') || '{}');
+  el.innerHTML = CHECKLIST.map(c => {
+    const isDone = done[c.id];
+    const urgent = daysLeft <= c.deadline + 7 && !isDone;
+    const deadlineLabel = daysLeft > c.deadline
+      ? `提前 ${c.deadline} 天`
+      : daysLeft >= 0 ? `剩 ${daysLeft} 天` : '已出發';
+    return `<li class="${isDone ? 'done' : ''} ${urgent ? 'urgent' : ''}" data-id="${c.id}">
+      <div class="cb"></div>
+      <div class="item-body">
+        <div class="item-title">${c.title}</div>
+        <div class="item-meta">📍 ${c.where}</div>
+      </div>
+      <div class="item-deadline">${deadlineLabel}</div>
+    </li>`;
+  }).join('');
+
+  // 計算 badge
+  const remaining = CHECKLIST.filter(c => !done[c.id]).length;
+  const badge = document.getElementById('countdownBadge');
+  if (daysLeft >= 0) {
+    badge.textContent = `D-${daysLeft} · 待辦 ${remaining}`;
+  } else {
+    badge.textContent = '已出發 ✈️';
+  }
+
+  // click event
+  el.querySelectorAll('li').forEach(li => {
+    li.addEventListener('click', () => {
+      const id = li.dataset.id;
+      const s = JSON.parse(localStorage.getItem('checklistDone') || '{}');
+      s[id] = !s[id];
+      localStorage.setItem('checklistDone', JSON.stringify(s));
+      renderChecklist();
+    });
+  });
+}
+renderChecklist();
+
+document.getElementById('checklistToggle').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('checklistBody').classList.toggle('open');
+});
+
+// 行前必備折疊
+document.getElementById('essToggle').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('essBody').classList.toggle('open');
+});
+
+// 初始化
+const savedIdx = parseInt(localStorage.getItem('lastDayIdx') || '0', 10);
+const initIdx = (savedIdx >= 0 && savedIdx < ITINERARY.length) ? savedIdx : 0;
+showDay(initIdx);
+
+// 浮動回頂
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', () => {
+  topBtn.classList.toggle('show', window.scrollY > 400);
+});
+topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+</script>
+</body>
+</html>
