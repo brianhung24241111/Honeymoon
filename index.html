@@ -428,8 +428,8 @@
 
       <h4>1. 核心數位通票與預約管理</h4>
       <p><strong>Flixbus 電子車票</strong>:6/21 慕尼黑 ⇄ 新天鵝堡來回。請存入 Apple Wallet,並截圖備用以防山區網路不穩。</p>
-      <p><strong>Vienna City Card</strong>:維也納 3 日大眾運輸神卡。</p>
-      <div class="warn-box">💡 實體紙本卡首次搭乘 U-Bahn / Tram 前,務必插入月台或車廂內的「藍色 Entwerter 打卡機」蓋啟用時間戳。未打卡查票面臨 €105 罰款。App 數位版則設定啟用時間即可。</div>
+      <p><strong>Vienna City Card</strong>:維也納 3 日大眾運輸神卡(📱 電子票券版,無需打卡!)</p>
+      <div class="warn-box">📱 <strong>電子票券免打卡</strong>:你的 Vienna City Card 是 PDF / App 數位版,購買時已選定啟用日期時間,直接出示 QR Code 即可上車,<strong>不需要去藍色 Entwerter 打卡機</strong>。⚠️ 隨身備妥:① 手機電量充足可顯示 QR Code ② 紙本列印備份(山區 / 月台收訊不穩時救命) ③ 查票員 (Kontrolleur) 上車隨機查驗,沒法出示等同逃票,罰 €105。建議下載到 Apple Wallet 或截圖存相簿。</div>
       <p><strong>Sisi Ticket 西西套票</strong>:涵蓋熊布朗宮 (Grand Tour) 與霍夫堡。最大優勢是熊布朗宮免排隊快速通關,直接刷手機條碼進閘。</p>
       <p><strong>上美景宮門票</strong>:官網獨立購買,務必指定 6/28 09:00 開館第一梯次。</p>
 
@@ -717,7 +717,7 @@ const ITINERARY = [
       { time: "07:30", title: "Hotel Andrä 早餐 + 退房", desc: "Mirabell-Garage 停車優惠消磁後離開", traffic: "—", map: "" },
       { time: "09:00", title: "B158 → B166 湖區景觀自駕", desc: "進入奧地利薩爾茨卡默古特 Salzkammergut 湖區,沿途多個湛藍高山湖", traffic: "自駕", map: "" },
       { time: "10:30", title: "🅿️ 達赫斯坦纜車站", desc: "Winkl 34, Obertraun。附設超大型免費停車場", traffic: "—", map: "Dachstein Krippenstein-Seilbahn" },
-      { time: "10:45", title: "Panorama Ticket 兩段纜車登頂", desc: "直達海拔 2,100m Krippenstein 山頂站", traffic: "Dachstein Cable Car", map: "Krippenstein" },
+      { time: "10:45", title: "Panorama Ticket 兩段纜車登頂(✅ 已訂)", desc: "直達海拔 2,100m Krippenstein 山頂站,出站後跟「Five Fingers」指標直奔觀景台", traffic: "Dachstein Cable Car", map: "Krippenstein" },
       { time: "11:30", title: "五指觀景台 Five Fingers", desc: "宛如鋼鐵巨手伸向深谷,垂直落差 400m。其中一指地板全透明玻璃!另一指有巨大巴洛克金黃畫框,將哈修塔特湖完美定格", traffic: "步行", map: "Five Fingers Dachstein" },
       { time: "13:00", title: "山頂午餐 Logenblick", desc: "玻璃景觀餐廳,熱湯或炸豬排補充健行熱量", traffic: "—", map: "Logenblick Krippenstein" },
       { time: "14:30", title: "下山驅車前往哈修塔特", desc: "—", traffic: "自駕", map: "" },
@@ -728,7 +728,7 @@ const ITINERARY = [
       { time: "18:30", title: "晚餐 Seehotel Grüner Baum(已訂位 · 湖景露台)", desc: "🌟 哈修塔特中央廣場旁百年湖畔飯店主餐廳,已預訂湖景露台座位。日落映在 Dachstein 山與湖面,蜜月最浪漫一晚", traffic: "步行", map: "Seehotel Grüner Baum Hallstatt" }
     ],
     transport: "自駕(Salzburg → Obertraun Dachstein → Hallstatt P1)+ Hotel Shuttle 免費接駁(管制區唯一通行方式)",
-    tickets: "Dachstein Panorama Ticket(兩段纜車 + 五指觀景台)",
+    tickets: "✅ 已訂 Dachstein Panorama Ticket(兩段纜車 + 五指觀景台)",
     highlights: [
       "Five Fingers 透明地板踩雲端",
       "巴洛克金黃畫框定格哈修塔特湖",
@@ -767,7 +767,7 @@ const ITINERARY = [
       { time: "13:30", title: "山頂 1,783m · 七湖全景", desc: "360 度俯瞰七湖,景觀餐廳簡餐", traffic: "步行", map: "Schafberg Summit" },
       { time: "16:25", title: "下山", desc: "🔥 下山改坐「右側靠窗」!", traffic: "Schafbergbahn", map: "" },
       { time: "17:00", title: "🍰 白馬飯店 Weißes Rössl 蜜月下午茶", desc: "1930 年代輕歌劇《聖沃夫岡湖畔的白馬飯店》紅遍歐洲,湖區最傳奇象徵。坐延伸湖面的木造露台", traffic: "步行", map: "Weißes Rössl St. Wolfgang" },
-      { time: "19:00", title: "晚餐 · St. Wolfgang 老城", desc: "—", traffic: "步行", map: "" }
+      { time: "19:00", title: "晚餐 Seerestaurant(✅ 已訂位)", desc: "🌟 Wolfgangsee 湖畔正面景觀餐廳。已訂位 19:00 一定要點戶外湖景座位看夕陽,日落西落山頭、湖光倒映,蜜月最浪漫一晚", traffic: "步行", map: "Seerestaurant St. Wolfgang" }
     ],
     transport: "自駕(Hallstatt P1 → Strobl 雪橇 → St. Wolfgang)+ Schafbergbahn(已訂票)",
     tickets: "Schafbergbahn 夏夫堡登山火車(已訂票)+ Sommerrodelbahn 現場購票",
@@ -788,7 +788,7 @@ const ITINERARY = [
       { type: "早餐", name: "Bäckerei Maislinger(湖畔外帶)", feat: "剛出爐牛角可頌 + 熱拿鐵,坐木椅享受蜜月晨霧" },
       { type: "午餐", name: "夏夫堡山頂景觀餐廳", feat: "山崖邊簡餐,360 度七湖全景" },
       { type: "下午茶", name: "白馬飯店 Weißes Rössl(湖面露台)", feat: "正統溫熱蘋果派 Apfelstrudel(薄脆酥皮裹酸甜蘋果丁、葡萄乾、肉桂)+ 香草冰淇淋或熱香草醬 + 維也納米朗琪咖啡 Melange" },
-      { type: "晚餐", name: "Im Weissen Rössl(白馬飯店主餐廳)", feat: "下午茶喝過後的晚餐版,湖景露台 + 室內傳統奧式裝潢。推薦:Wolfgangsee 鱒魚一夜干、香煎小牛肝、Tafelspitz 清燉牛肉,搭奧地利白酒 Gruner Veltliner。備案 Gasthof Zimmerbräu 平價湖景露台" }
+      { type: "晚餐", name: "Seerestaurant(✅ 已訂位 19:00)", feat: "🌟 Wolfgangsee 湖畔正面景觀餐廳。推薦:Wolfgangsee 現撈鱒魚 Reinanke / Saibling、香煎小牛肝、Tafelspitz 清燉牛肉,搭奧地利 Grüner Veltliner 白酒。蜜月一定要點戶外湖景座位看夕陽" }
     ],
     alternative: "⚠️ 雨天強制備案:Strobl 夏日滑道為 100% 露天,飄雨或軌道濕「立刻關閉」。改提早進 St. Wolfgang 老城,參觀 500 年歷史的朝聖教堂 Pfarrkirche St. Wolfgang,欣賞大師米夏埃爾·帕赫爾 Michael Pacher 耗時 10 年雕刻的木造主祭壇。"
   },
@@ -801,13 +801,15 @@ const ITINERARY = [
     summary: "高速公路自駕奔馳、順暢還車、啟用 Vienna City Card、聖史蒂芬大教堂南塔登頂、Figlmüller 比臉大炸豬排。",
     schedule: [
       { time: "08:00", title: "Hotel Weisser Bär 早餐", desc: "—", traffic: "—", map: "" },
-      { time: "09:00", title: "🚗 A1 高速公路自駕 → 維也納", desc: "揮別湖區直奔帝都", traffic: "自駕", map: "" },
-      { time: "12:30", title: "⛽ 加油防雷", desc: "進入維也納市區高速公路出口附近的 OMV 或 BP 加滿油!⚠️ 千萬不要在中央車站附設加油站加,油價極貴", traffic: "—", map: "" },
+      { time: "09:00", title: "🚗 A1 高速公路自駕 → 維也納", desc: "揮別湖區直奔帝都(車程約 3-3.5 小時,310 km)。Vignette 已貼,A1 全程不再收費", traffic: "自駕 A1", map: "" },
+      { time: "12:00", title: "⛽ 倒數第二站 OMV Wien-Auhof 加油", desc: "A1 進入維也納前的 Auhof 出口下交流道,Google Maps 導航 OMV Tankstelle Auhof(Hadikgasse 224, 1140 Wien)。⚠️ 千萬不要等到 Hauptbahnhof 內加,差價 €0.3+/L。詳細加油 SOP 見「實用資訊 → 加油實戰」", traffic: "自駕", map: "OMV Tankstelle Auhof Wien" },
+      { time: "12:45", title: "🚗 續駛至 Sixt 還車點", desc: "從 Auhof 約 15 分鐘到 Hauptbahnhof 地下停車場", traffic: "自駕", map: "" },
       { time: "13:00", title: "🚗 Sixt 還車(維也納中央車站)", desc: "設定 Sixt Am Hauptbahnhof 1,跟隨「Car Return」指標駛入車站地下停車場,交還鑰匙", traffic: "—", map: "Sixt Wien Hauptbahnhof" },
-      { time: "13:30", title: "🎫 啟用 Vienna City Card", desc: "走到車站大廳,將卡插入地鐵閘門旁「藍色 Entwerter 打卡機」蓋啟用時間。搭 U1 紅線直達 Schwedenplatz", traffic: "U1 地鐵", map: "Wien Schwedenplatz" },
+      { time: "13:30", title: "🎫 Vienna City Card 電子票直接搭車", desc: "📱 因為是電子票券(PDF / App),購買時已選定起始日期時間,無需打卡!直接出示 QR Code 上車即可。搭 U1 紅線直達 Schwedenplatz。⚠️ 隨身備好可顯示 QR Code 的手機(電量充足)+ 紙本備份,查票員會掃描", traffic: "U1 地鐵", map: "Wien Schwedenplatz" },
       { time: "14:00", title: "📍 Hotel Austria - Wien Check-in", desc: "位於老城區靜巷內,地理位置極佳", traffic: "步行", map: "Hotel Austria Wien" },
-      { time: "14:30", title: "安可鐘 Ankeruhr", desc: "高市場廣場 Hoher Markt。1911 年新藝術風音樂鐘,12 位歷史人物雕像每整點伴古典樂緩緩移出", traffic: "步行", map: "Ankeruhr Hoher Markt" },
-      { time: "15:00", title: "聖史蒂芬大教堂南塔登頂", desc: "彩色琉璃瓦拼出哈布斯堡雙頭鷹 + 維也納市徽。南塔 Südturm 無電梯,343 階極狹窄幽暗螺旋石梯,登頂可零距離平視整片馬賽克屋頂", traffic: "步行", map: "Stephansdom Wien" },
+      { time: "14:30", title: "🥪 午餐 Trzesniewski(維也納百年三明治神店)", desc: "Dorotheergasse 1,從飯店走 5 分鐘。100 年歷史開放式 Brötchen 三明治專賣店,小小一塊麵包上鋪上 22 種抹醬(雞蛋黃瓜、鮭魚、辣椒奶油等),€1.50/塊,點 4-5 塊剛好。搭配傳統小杯啤酒「Pfiff」(0.125L)。卡夫卡也曾光顧的維也納經典", traffic: "步行", map: "Trzesniewski Wien Dorotheergasse" },
+      { time: "15:30", title: "安可鐘 Ankeruhr", desc: "高市場廣場 Hoher Markt。1911 年新藝術風音樂鐘,12 位歷史人物雕像每整點伴古典樂緩緩移出。建議卡 16:00 整點看完整音樂秀", traffic: "步行", map: "Ankeruhr Hoher Markt" },
+      { time: "16:15", title: "聖史蒂芬大教堂南塔登頂", desc: "彩色琉璃瓦拼出哈布斯堡雙頭鷹 + 維也納市徽。南塔 Südturm 無電梯,343 階極狹窄幽暗螺旋石梯,登頂可零距離平視整片馬賽克屋頂", traffic: "步行", map: "Stephansdom Wien" },
       { time: "17:00", title: "聖彼得教堂 Peterskirche", desc: "華麗巴洛克穹頂與金碧輝煌雕刻", traffic: "步行", map: "Peterskirche Wien" },
       { time: "17:45", title: "Fenster Café(IG 爆紅)", desc: "隱身巷弄牆上小窗。Fensterccino 甜筒咖啡:濃郁拿鐵倒入塗滿比利時巧克力的威化甜筒,邊喝邊吃融化巧克力的酥脆杯子!", traffic: "步行", map: "Fenster Cafe Wien" },
       { time: "18:30", title: "晚餐 Figlmüller Bäckerstraße(已訂位)", desc: "1905 年創立,「維也納炸豬排 Wiener Schnitzel 的發源地」", traffic: "步行", map: "Figlmüller Bäckerstraße" }
@@ -822,14 +824,19 @@ const ITINERARY = [
     ],
     culture: "聖史蒂芬大教堂為維也納靈魂地標,彩色琉璃瓦拼出哈布斯堡王朝雙頭鷹徽章。Figlmüller 1905 年創立,被譽為維也納炸豬排的發源地。",
     tips: [
-      "⛽ 還車前一定要在進市區的 OMV/BP 加滿,別在中央車站加油站加",
-      "🎫 Vienna City Card 第一次搭乘前 100% 要打卡!逃票罰 €105",
+      "⛽ <strong>加油實戰 SOP</strong>:① 確認油種(Sixt 合約上寫 Diesel 或 Eurosuper 95) ② OMV Auhof 是進維也納前最後一站合理價,絕不在 Hauptbahnhof 內加(差價 €0.3+/L) ③ 自助加油 Selbstbedienung:停妥 → 開油箱 → 取槍按油種按鈕 → 加滿後跳停 → 記住油泵號碼 → 進店向收銀員報「Pump XX」付款(信用卡 contactless 即可) ④ 索取 Beleg(收據)備 Sixt 查驗",
+      "⛽ <strong>油料對照表</strong>:Diesel = 柴油 / Super 95 / Eurosuper 95 = 95 無鉛 / Super Plus = 98 無鉛。2026 年 6 月預估 Diesel €1.55-1.70/L、Super 95 €1.60-1.78/L",
+      "⛽ <strong>租車公司油費陷阱</strong>:Sixt 還車若油不滿,會以 €2-3/L 計收差額油費(是正常油價 2 倍)。OMV Auhof 加滿才划算",
+      "🛣️ <strong>A1 高速公路 tips</strong>:Vignette 已含、限速 130 km/h、24h 強制開頭燈、警察雷達多。中段過 Linz 約 1.5 小時、Strengberg 約 2 小時都有 Landzeit 餐廳,若塞車或想 brunch 可停 Landzeit Strengberg",
+      "📱 Vienna City Card 電子票券免打卡,出示 QR Code 即可,但務必備妥手機電量 + 紙本備份(逃票罰 €105)",
       "南塔狹窄螺旋梯,上下交會需側身閃避"
     ],
     parking: "—(還車後無自駕)",
     meals: [
-      { type: "早餐", name: "Hotel Weisser Bär", feat: "豐盛湖區早餐" },
-      { type: "午餐", name: "高速公路休息站", feat: "簡餐" },
+      { type: "早餐", name: "Hotel Weisser Bär", feat: "豐盛湖區早餐(吃飽,中午前不會餓)" },
+      { type: "午餐", name: "Trzesniewski(Dorotheergasse 1 · 維也納百年三明治)", feat: "🌟 1902 年創立,卡夫卡也愛的傳奇店。小塊麵包鋪上 22 種開放式抹醬:雞蛋黃瓜、煙燻鮭魚、辣椒奶油、洋蔥蛋等。€1.50/塊,點 4-5 塊剛好。搭傳統迷你啤酒「Pfiff」0.125L。輕食留肚子給晚上 Figlmüller" },
+      { type: "備案午餐", name: "Bitzinger Würstelstand(歌劇院旁)", feat: "百年香腸攤神店,Käsekrainer 起司腸 + 黃芥末 + Semmel 麵包 + 小杯啤酒。站著吃,30 分鐘解決" },
+      { type: "備案午餐", name: "Landzeit Strengberg(A1 高速公路休息站)", feat: "若早上肚子餓提早 brunch,A1 上 Strengberg 出口 Landzeit 是奧地利高速公路餐廳天花板,品質遠勝一般 Raststätte" },
       { type: "下午茶", name: "Fenster Café", feat: "Fensterccino 甜筒咖啡(濃郁拿鐵 + 比利時巧克力 + 威化甜筒)" },
       { type: "晚餐", name: "Figlmüller Bäckerstraße(已訂位)", feat: "招牌炸豬排(里肌拍極薄 30cm 比臉大,三種油溫酥炸金黃波浪麵衣)+ 必加冷拌馬鈴薯沙拉 Erdäpfelsalat(南瓜籽油 + 紅洋蔥 + 醋汁,化解油膩)" }
     ],
@@ -843,10 +850,10 @@ const ITINERARY = [
     city: "Wien · 維也納",
     summary: "Sisi Ticket 快速通關熊布朗宮、納旭市場挖寶、格拉本大街精品鑑賞、皇室甜點與無菜單驚喜料理。",
     schedule: [
-      { time: "06:45", title: "早起出門 · 早餐神救援", desc: "為趕 08:00 第一批進皇宮避人潮,若飯店早餐來不及吃,直接搭 U4 綠線至 Schönbrunn 站,出站在車站麵包店買咖啡可頌邊走邊吃", traffic: "U4 地鐵", map: "Wien Schönbrunn" },
-      { time: "08:00", title: "🎫 熊布朗皇宮 Sisi Ticket 快速通關!", desc: "完全不用去售票中心排隊!直走皇宮入口閘門刷 Sisi Ticket 條碼即可優雅進入。Grand Tour 40 房間中文語音導覽", traffic: "步行", map: "Schloss Schönbrunn" },
+      { time: "07:00", title: "早起出門 · 早餐神救援", desc: "為趕 08:30 第一批進皇宮避人潮,若飯店早餐來不及吃,直接搭 U4 綠線至 Schönbrunn 站,出站在車站麵包店買咖啡可頌邊走邊吃。Park 06:30 就開放,可先進花園散步等開館", traffic: "U4 地鐵", map: "Wien Schönbrunn" },
+      { time: "08:30", title: "🎫 熊布朗皇宮 Sisi Ticket 快速通關!", desc: "✅ 官網確認 6/27 (週六) 08:30 開館。完全不用去售票中心排隊!直走皇宮入口閘門刷 Sisi Ticket 條碼即可優雅進入。Grand Tour 40 房間中文語音導覽", traffic: "步行", map: "Schloss Schönbrunn" },
       { time: "10:00", title: "鏡廳 Mirror Room 與秘密書房", desc: "瑪麗亞·特蕾莎女皇秘密書房 + 6 歲莫札特為女皇演奏的鏡廳", traffic: "步行", map: "" },
-      { time: "10:30", title: "🌟 攝影絕佳機位 · Gloriette 凱旋門", desc: "皇宮後方山坡最高處。09:30-10:00 順光,能將黃色皇宮 + 維也納市區完美入鏡,且大型團客還卡在內部排隊", traffic: "步行", map: "Gloriette Schönbrunn" },
+      { time: "10:30", title: "🌟 攝影絕佳機位 · Gloriette 凱旋門", desc: "皇宮後方山坡最高處,Gloriette 觀景台 09:30 才開。10:00-10:30 順光,能將黃色皇宮 + 維也納市區完美入鏡,且大型團客還卡在內部排隊", traffic: "步行", map: "Gloriette Schönbrunn" },
       { time: "12:30", title: "U4 → 納旭市場 Naschmarkt", desc: "Kettenbrückengasse 站。維也納最大露天市場 + 週六大型跳蚤市場 Flohmarkt(古典銀器、舊相機、舊書挖寶聖地)", traffic: "U4 地鐵", map: "Naschmarkt Wien" },
       { time: "14:00", title: "🛍️ 皇家購物 · 格拉本 + 科爾市場", desc: "⚠️ 因週日全面休市,血拚務必排今天!Kohlmarkt 是 Cartier、Bucherer 百年品牌聖地", traffic: "步行", map: "Kohlmarkt Wien" },
       { time: "16:30", title: "🍰 Café Demel(皇家御用)", desc: "科爾市場盡頭。曾獲皇家御用糕點店殊榮,開放式玻璃廚房可看師傅工藝", traffic: "步行", map: "Café Demel Wien" },
@@ -870,7 +877,7 @@ const ITINERARY = [
     parking: "—",
     meals: [
       { type: "早餐", name: "Schönbrunn 站麵包店", feat: "邊走邊吃熱咖啡 + 可頌,搶 08:00 第一梯次" },
-      { type: "午餐", name: "Neni am Naschmarkt(中東 × 維也納融合)", feat: "Stand 510, Naschmarkt。明星店,Mezze 拼盤 + 烤羊肉 + 鷹嘴豆泥,可坐戶外露台看市場人流。備案 Naschmarkt Deli(Stand 421-436)早午餐人氣店,經典三明治、酪梨蛋、Shakshuka" },
+      { type: "午餐", name: "🌟 NENI am Naschmarkt(中東 × 維也納融合 · 強力推薦)", feat: "Stand 510, Naschmarkt(週六 08:00-23:00 ✅)。Molcho 家族中東風味明星店,點 Sabich(炸茄子 + 蛋 + 鷹嘴豆泥)+ Mezze 拼盤 + 黎巴嫩塔布勒沙拉,可坐戶外露台看市場人流。備案①「Umar Fisch」維也納最佳海鮮(Stand 76-79,招牌烤海鱸魚 + 海鮮飯) · 備案②「Eiserne Zeit」(Stand 195,正統維也納炸豬排 Wiener Schnitzel + Tafelspitz 清燉牛肉,週六 11:00-23:00) · 備案③「Naschmarkt Deli」(Stand 421-436,早午餐人氣店:酪梨蛋、Shakshuka)" },
       { type: "下午茶", name: "Café Demel(皇家御用)", feat: "經典沙河蛋糕 Sachertorte + 西西公主最愛糖漬紫羅蘭 Violen in Zucker(真實花瓣裹糖衣,皇室質感包裝)" },
       { type: "晚餐", name: "Loca(已訂位 · 當代 Fine Dining)", feat: "無固定菜單,主廚依當日頂級時令客製驚喜餐點" }
     ],
